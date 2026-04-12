@@ -6,10 +6,12 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/odysseythink/gibana/internal/actions"
 	"github.com/odysseythink/gibana/internal/alerts"
 	"github.com/odysseythink/gibana/internal/cases"
 	"github.com/odysseythink/gibana/internal/ccr"
 	"github.com/odysseythink/gibana/internal/config"
+	"github.com/odysseythink/gibana/internal/connectors"
 	"github.com/odysseythink/gibana/internal/dataview"
 	"github.com/odysseythink/gibana/internal/httpx"
 	"github.com/odysseythink/gibana/internal/indexmgmt"
@@ -22,9 +24,11 @@ import (
 	"github.com/odysseythink/gibana/internal/security"
 	"github.com/odysseythink/gibana/internal/snapshot"
 	"github.com/odysseythink/gibana/internal/spaces"
+	"github.com/odysseythink/gibana/internal/stackalerts"
 	"github.com/odysseythink/gibana/internal/stackmgmt"
 	statusPlugin "github.com/odysseythink/gibana/internal/status"
 	"github.com/odysseythink/gibana/internal/uptime"
+	"github.com/odysseythink/gibana/internal/watcher"
 )
 
 // NewRouter builds the chi router and a fully-configured plugin registry.
@@ -105,6 +109,10 @@ func NewRouter(cfg *config.Config, devMode bool) (chi.Router, *pluginpkg.Registr
 	registry.Register(&ccr.Plugin{})
 	registry.Register(&remoteclusters.Plugin{})
 	registry.Register(&reindex.Plugin{})
+	registry.Register(&actions.Plugin{})
+	registry.Register(&connectors.Plugin{})
+	registry.Register(&watcher.Plugin{})
+	registry.Register(&stackalerts.Plugin{})
 
 	setupCtx := pluginpkg.SetupContext{
 		Router:   protectedRouter,

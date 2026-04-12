@@ -46,6 +46,10 @@ import { snapshotRestorePlugin } from '../plugins/snapshot_restore/index';
 import { ccrPlugin } from '../plugins/ccr/index';
 import { remoteClustersPlugin } from '../plugins/remote_clusters/index';
 import { reindexPlugin } from '../plugins/reindex/index';
+import { actionsPlugin } from '../plugins/actions/index';
+import { watcherPlugin } from '../plugins/watcher/index';
+import { maintenanceWindowsPlugin } from '../plugins/maintenance_windows/index';
+import { triggersActionsUiPlugin } from '../plugins/triggers_actions_ui/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -85,6 +89,10 @@ registry.register(snapshotRestorePlugin);
 registry.register(ccrPlugin);
 registry.register(remoteClustersPlugin);
 registry.register(reindexPlugin);
+registry.register(actionsPlugin);
+registry.register(watcherPlugin);
+registry.register(maintenanceWindowsPlugin);
+registry.register(triggersActionsUiPlugin);
 
 registry.setup({ http });
 
