@@ -32,6 +32,7 @@ import { lensPlugin } from '../plugins/lens';
 import { esqlPlugin } from '../plugins/esql';
 import { controlsPlugin } from '../plugins/controls';
 import { chartExpressionsPlugin } from '../plugins/chart_expressions';
+import { canvasPlugin } from '../plugins/canvas';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -57,6 +58,7 @@ registry.register(lensPlugin);
 registry.register(esqlPlugin);
 registry.register(controlsPlugin);
 registry.register(chartExpressionsPlugin);
+registry.register(canvasPlugin);
 
 registry.setup({ http });
 
