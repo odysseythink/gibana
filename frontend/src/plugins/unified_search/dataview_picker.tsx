@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { EuiComboBox, EuiComboBoxOptionOption } from '@elastic/eui';
 import { useQuery } from '@tanstack/react-query';
-import { http } from '../../../services/http';
+import { http } from '../../services/http';
 import type { DataViewPickerProps } from './types';
 
 interface DataViewListItem {

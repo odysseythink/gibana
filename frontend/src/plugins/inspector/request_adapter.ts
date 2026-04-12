@@ -32,6 +32,8 @@ export class RequestAdapter {
       this.notify();
     };
 
+    const self = this;
+
     const handle: RequestHandle = {
       json(body: Record<string, unknown>): RequestHandle {
         update({ json: body });
@@ -42,42 +44,18 @@ export class RequestAdapter {
         return handle;
       },
       ok(response: Record<string, unknown>): void {
-        const req = this.requests?.find((r: RequestInfo) => r.id === id);
-        const startTime = req?.startTime ?? info.startTime;
+        const currentReq = self.requests.find((r) => r.id === id);
+        const startTime = currentReq?.startTime ?? info.startTime;
         update({ status: RequestStatus.OK, response, time: Date.now() - startTime });
       },
       error(message: string): void {
-        const req = this.requests?.find((r: RequestInfo) => r.id === id);
-        const startTime = req?.startTime ?? info.startTime;
+        const currentReq = self.requests.find((r) => r.id === id);
+        const startTime = currentReq?.startTime ?? info.startTime;
         update({ status: RequestStatus.ERROR, error: message, time: Date.now() - startTime });
       },
     };
 
-    // Bind ok/error to access the adapter's requests array
-    const boundOk = (response: Record<string, unknown>): void => {
-      const currentReq = this.requests.find((r) => r.id === id);
-      const startTime = currentReq?.startTime ?? info.startTime;
-      update({ status: RequestStatus.OK, response, time: Date.now() - startTime });
-    };
-
-    const boundError = (message: string): void => {
-      const currentReq = this.requests.find((r) => r.id === id);
-      const startTime = currentReq?.startTime ?? info.startTime;
-      update({ status: RequestStatus.ERROR, error: message, time: Date.now() - startTime });
-    };
-
-    return {
-      json(body: Record<string, unknown>): RequestHandle {
-        update({ json: body });
-        return this;
-      },
-      stats(stats: RequestInfo['stats']): RequestHandle {
-        update({ stats });
-        return this;
-      },
-      ok: boundOk,
-      error: boundError,
-    };
+    return handle;
   }
 
   getRequests(): RequestInfo[] {
