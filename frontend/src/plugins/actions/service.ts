@@ -1,6 +1,7 @@
 // frontend/src/plugins/actions/service.ts
 import { http } from '../../services/http';
 import type { ActionType, Connector, ExecuteResult } from './types';
+export type { ActionType, Connector, ExecuteResult } from './types';
 
 export async function listActionTypes(): Promise<ActionType[]> {
   const r = await http.fetch<{ data: ActionType[] }>('/api/actions/connector_types');

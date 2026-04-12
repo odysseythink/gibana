@@ -68,11 +68,7 @@ export function RulesList() {
       field: 'enabled',
       name: 'Enabled',
       render: (e: boolean, item: Rule) => (
-        <EuiBadge
-          color={e ? 'success' : 'default'}
-          onClick={() => toggleMutation.mutate({ id: item.id, rule: { ...item, enabled: !e } })}
-          style={{ cursor: 'pointer' }}
-        >
+        <EuiBadge color={e ? 'success' : 'default'}>
           {e ? 'On' : 'Off'}
         </EuiBadge>
       ),
