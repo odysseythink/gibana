@@ -9,7 +9,6 @@ import {
   EuiFormRow,
   EuiFieldText,
   EuiTextArea,
-  EuiCodeEditor,
   EuiButton,
   EuiButtonEmpty,
   EuiFlexGroup,
