@@ -45,7 +45,7 @@ function registerControlGroupFactory() {
   };
 
   try {
-    embeddableRegistry.register(CONTROL_GROUP_TYPE, async () => factory);
+    embeddableRegistry.register(CONTROL_GROUP_TYPE, async () => factory as any);
   } catch {
     // Already registered (e.g. hot module reload) — ignore.
   }

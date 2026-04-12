@@ -207,7 +207,7 @@ export function OptionsList({ config, chainFilters = [], onChange }: OptionsList
         selectedOptions={selectedOptions}
         onChange={handleChange}
         onSearchChange={handleSearchChange}
-        searchValue={searchValue}
+
         isLoading={loading}
         isClearable
         data-test-subj={`optionsList-${config.id}`}

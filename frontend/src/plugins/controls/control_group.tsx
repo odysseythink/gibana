@@ -64,7 +64,7 @@ export function ControlGroup({ input, onFiltersChange }: ControlGroupProps) {
         return (
           <EuiFlexItem
             key={control.id}
-            grow={growFactor ?? false}
+            grow={growFactor as any ?? false}
             style={{ minWidth: 120 }}
             data-test-subj={`controlGroup-controlFrame-${control.id}`}
           >

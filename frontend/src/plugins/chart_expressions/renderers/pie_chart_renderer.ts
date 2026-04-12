@@ -23,7 +23,7 @@ function PieChart({ config }: { config: PieChartConfig }) {
     Chart,
     { size: { width: '100%', height: '100%' } },
     React.createElement(Settings, {}),
-    React.createElement(Partition, {
+    React.createElement(Partition as any, {
       id: 'pie',
       data: data.rows as Record<string, unknown>[],
       layout,

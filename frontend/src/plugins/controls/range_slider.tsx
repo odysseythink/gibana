@@ -144,7 +144,7 @@ export function RangeSlider({ config, chainFilters = [], onChange }: RangeSlider
         id={`range-slider-${config.id}`}
         min={minBound}
         max={maxBound}
-        step={step}
+        step={step as any}
         value={value[0] !== '' ? value : [String(minBound), String(maxBound)]}
         onChange={handleChange}
         showInput

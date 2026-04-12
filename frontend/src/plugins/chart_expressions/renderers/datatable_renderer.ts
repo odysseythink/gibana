@@ -18,7 +18,7 @@ function DatatableDisplay({ config }: { config: DatatableConfig }) {
     sortable: true,
   }));
 
-  return React.createElement(EuiBasicTable, {
+  return React.createElement(EuiBasicTable as any, {
     columns,
     items: data.rows as Record<string, unknown>[],
     rowHeader: data.columns[0]?.id,

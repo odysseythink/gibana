@@ -37,8 +37,8 @@ describe('chart expression renderers', () => {
     expect(xyChartRenderer.name).toBe('lens_xy_chart');
   });
 
-  it('lens_xy function returns render type', () => {
-    const result = lensXyFunction.fn(sampleDatatable, { seriesType: 'bar' });
+  it('lens_xy function returns render type', async () => {
+    const result = await lensXyFunction.fn(sampleDatatable, { seriesType: 'bar' });
     expect(result.type).toBe('render');
     expect(result.as).toBe('lens_xy_chart');
     expect((result.value as { data: Datatable }).data).toBe(sampleDatatable);
