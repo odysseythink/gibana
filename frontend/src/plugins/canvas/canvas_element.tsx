@@ -140,7 +140,7 @@ function ExpressionRenderer({ expression }: ExpressionRendererProps) {
     const valueMatch = trimmed.match(/value=(\S+)/);
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', padding: 8 }}>
-        <EuiText size="xl">
+        <EuiText size="m">
           <strong>{valueMatch ? valueMatch[1] : '—'}</strong>
         </EuiText>
         {labelMatch && (

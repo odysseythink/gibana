@@ -400,7 +400,7 @@ function ElementSettings({ element, onExpressionChange, onPositionChange, onDele
       <EuiSpacer size="s" />
       <EuiFlexGroup gutterSize="s">
         <EuiFlexItem>
-          <EuiFormRow label="X" compressed>
+          <EuiFormRow label="X">
             <EuiFieldText
               value={String(Math.round(position.left))}
               onChange={(e) => onPositionChange({ left: Number(e.target.value) || 0 })}
@@ -409,7 +409,7 @@ function ElementSettings({ element, onExpressionChange, onPositionChange, onDele
           </EuiFormRow>
         </EuiFlexItem>
         <EuiFlexItem>
-          <EuiFormRow label="Y" compressed>
+          <EuiFormRow label="Y">
             <EuiFieldText
               value={String(Math.round(position.top))}
               onChange={(e) => onPositionChange({ top: Number(e.target.value) || 0 })}
@@ -420,7 +420,7 @@ function ElementSettings({ element, onExpressionChange, onPositionChange, onDele
       </EuiFlexGroup>
       <EuiFlexGroup gutterSize="s">
         <EuiFlexItem>
-          <EuiFormRow label="W" compressed>
+          <EuiFormRow label="W">
             <EuiFieldText
               value={String(Math.round(position.width))}
               onChange={(e) => onPositionChange({ width: Number(e.target.value) || 1 })}
@@ -429,7 +429,7 @@ function ElementSettings({ element, onExpressionChange, onPositionChange, onDele
           </EuiFormRow>
         </EuiFlexItem>
         <EuiFlexItem>
-          <EuiFormRow label="H" compressed>
+          <EuiFormRow label="H">
             <EuiFieldText
               value={String(Math.round(position.height))}
               onChange={(e) => onPositionChange({ height: Number(e.target.value) || 1 })}
@@ -438,7 +438,7 @@ function ElementSettings({ element, onExpressionChange, onPositionChange, onDele
           </EuiFormRow>
         </EuiFlexItem>
       </EuiFlexGroup>
-      <EuiFormRow label="Rotation (deg)" compressed>
+      <EuiFormRow label="Rotation (deg)">
         <EuiFieldText
           value={String(position.angle)}
           onChange={(e) => onPositionChange({ angle: Number(e.target.value) || 0 })}

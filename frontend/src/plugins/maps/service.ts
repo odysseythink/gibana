@@ -18,15 +18,10 @@ export async function fetchGeoDocs(opts: FetchGeoDocsOptions): Promise<GeoDocume
       query: query ?? { match_all: {} },
     };
 
-    const response = await http.post<{ hits: { hits: Array<{ _id: string; _source: Record<string, unknown> }> } }>(
-      `/internal/search/es`,
-      {
-        body: JSON.stringify({
-          index: dataViewId,
-          body,
-        }),
-      }
-    );
+    const response = await http.fetch<any>('/internal/search/es', {
+      method: 'POST',
+      body: { index: dataViewId, body },
+    });
 
     const docs: GeoDocument[] = [];
     for (const hit of response.hits?.hits ?? []) {
@@ -66,15 +61,14 @@ export async function fetchGeoDocs(opts: FetchGeoDocsOptions): Promise<GeoDocume
 
 export async function fetchDataViews(): Promise<Array<{ id: string; title: string; geoFields: string[] }>> {
   try {
-    const response = await http.get<{ data_view: Array<{ id: string; title: string; fields?: Array<{ name: string; type: string }> }> }>(
-      '/api/data_views'
-    );
-    return (response.data_view ?? []).map((dv) => ({
+    const response = await http.fetch<any>('/api/data_views');
+    const dataViews = response.data_views ?? response.data_view ?? response ?? [];
+    return (Array.isArray(dataViews) ? dataViews : []).map((dv: any) => ({
       id: dv.id,
       title: dv.title,
       geoFields: (dv.fields ?? [])
-        .filter((f) => f.type === 'geo_point' || f.type === 'geo_shape')
-        .map((f) => f.name),
+        .filter((f: any) => f.type === 'geo_point' || f.type === 'geo_shape')
+        .map((f: any) => f.name),
     }));
   } catch {
     return [];
