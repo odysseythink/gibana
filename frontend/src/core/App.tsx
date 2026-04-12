@@ -58,6 +58,11 @@ import { syntheticsPlugin } from '../plugins/synthetics/index';
 import { observabilityPlugin } from '../plugins/observability/index';
 import { observabilityOnboardingPlugin } from '../plugins/observability_onboarding/index';
 import { uxPlugin } from '../plugins/ux/index';
+import { securitySolutionPlugin } from '../plugins/security_solution/index';
+import { cloudSecurityPlugin } from '../plugins/cloud_security/index';
+import { kubernetesSecurityPlugin } from '../plugins/kubernetes_security/index';
+import { sessionViewPlugin } from '../plugins/session_view/index';
+import { listsPlugin } from '../plugins/lists/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -109,6 +114,11 @@ registry.register(syntheticsPlugin);
 registry.register(observabilityPlugin);
 registry.register(observabilityOnboardingPlugin);
 registry.register(uxPlugin);
+registry.register(securitySolutionPlugin);
+registry.register(cloudSecurityPlugin);
+registry.register(kubernetesSecurityPlugin);
+registry.register(sessionViewPlugin);
+registry.register(listsPlugin);
 
 registry.setup({ http });
 

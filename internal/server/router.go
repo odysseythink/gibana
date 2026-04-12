@@ -24,6 +24,7 @@ import (
 	"github.com/odysseythink/gibana/internal/remoteclusters"
 	"github.com/odysseythink/gibana/internal/savedobj"
 	"github.com/odysseythink/gibana/internal/security"
+	"github.com/odysseythink/gibana/internal/security_solution"
 	"github.com/odysseythink/gibana/internal/snapshot"
 	"github.com/odysseythink/gibana/internal/spaces"
 	"github.com/odysseythink/gibana/internal/stackalerts"
@@ -119,6 +120,7 @@ func NewRouter(cfg *config.Config, devMode bool) (chi.Router, *pluginpkg.Registr
 	registry.Register(&apm.Plugin{})
 	registry.Register(&infra.Plugin{})
 	registry.Register(&synthetics.Plugin{})
+	registry.Register(&security_solution.Plugin{})
 
 	setupCtx := pluginpkg.SetupContext{
 		Router:   protectedRouter,
