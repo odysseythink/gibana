@@ -50,6 +50,14 @@ import { actionsPlugin } from '../plugins/actions/index';
 import { watcherPlugin } from '../plugins/watcher/index';
 import { maintenanceWindowsPlugin } from '../plugins/maintenance_windows/index';
 import { triggersActionsUiPlugin } from '../plugins/triggers_actions_ui/index';
+import { apmPlugin } from '../plugins/apm/index';
+import { infraPlugin } from '../plugins/infra/index';
+import { sloPlugin } from '../plugins/slo/index';
+import { profilingPlugin } from '../plugins/profiling/index';
+import { syntheticsPlugin } from '../plugins/synthetics/index';
+import { observabilityPlugin } from '../plugins/observability/index';
+import { observabilityOnboardingPlugin } from '../plugins/observability_onboarding/index';
+import { uxPlugin } from '../plugins/ux/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -93,6 +101,14 @@ registry.register(actionsPlugin);
 registry.register(watcherPlugin);
 registry.register(maintenanceWindowsPlugin);
 registry.register(triggersActionsUiPlugin);
+registry.register(apmPlugin);
+registry.register(infraPlugin);
+registry.register(sloPlugin);
+registry.register(profilingPlugin);
+registry.register(syntheticsPlugin);
+registry.register(observabilityPlugin);
+registry.register(observabilityOnboardingPlugin);
+registry.register(uxPlugin);
 
 registry.setup({ http });
 

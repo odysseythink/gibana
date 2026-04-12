@@ -8,6 +8,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/odysseythink/gibana/internal/actions"
 	"github.com/odysseythink/gibana/internal/alerts"
+	"github.com/odysseythink/gibana/internal/apm"
 	"github.com/odysseythink/gibana/internal/cases"
 	"github.com/odysseythink/gibana/internal/ccr"
 	"github.com/odysseythink/gibana/internal/config"
@@ -15,6 +16,7 @@ import (
 	"github.com/odysseythink/gibana/internal/dataview"
 	"github.com/odysseythink/gibana/internal/httpx"
 	"github.com/odysseythink/gibana/internal/indexmgmt"
+	"github.com/odysseythink/gibana/internal/infra"
 	"github.com/odysseythink/gibana/internal/ingest"
 	pluginpkg "github.com/odysseythink/gibana/internal/plugin"
 	"github.com/odysseythink/gibana/internal/proxy"
@@ -27,6 +29,7 @@ import (
 	"github.com/odysseythink/gibana/internal/stackalerts"
 	"github.com/odysseythink/gibana/internal/stackmgmt"
 	statusPlugin "github.com/odysseythink/gibana/internal/status"
+	"github.com/odysseythink/gibana/internal/synthetics"
 	"github.com/odysseythink/gibana/internal/uptime"
 	"github.com/odysseythink/gibana/internal/watcher"
 )
@@ -113,6 +116,9 @@ func NewRouter(cfg *config.Config, devMode bool) (chi.Router, *pluginpkg.Registr
 	registry.Register(&connectors.Plugin{})
 	registry.Register(&watcher.Plugin{})
 	registry.Register(&stackalerts.Plugin{})
+	registry.Register(&apm.Plugin{})
+	registry.Register(&infra.Plugin{})
+	registry.Register(&synthetics.Plugin{})
 
 	setupCtx := pluginpkg.SetupContext{
 		Router:   protectedRouter,
