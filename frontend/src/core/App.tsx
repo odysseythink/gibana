@@ -33,6 +33,11 @@ import { esqlPlugin } from '../plugins/esql';
 import { controlsPlugin } from '../plugins/controls';
 import { chartExpressionsPlugin } from '../plugins/chart_expressions';
 import { canvasPlugin } from '../plugins/canvas';
+import { mapsPlugin } from '../plugins/maps';
+import { drilldownsPlugin } from '../plugins/drilldowns';
+import { linksPlugin } from '../plugins/links';
+import { eventAnnotationsPlugin } from '../plugins/event_annotations';
+import { imageEmbeddablePlugin } from '../plugins/image_embeddable';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -59,6 +64,11 @@ registry.register(esqlPlugin);
 registry.register(controlsPlugin);
 registry.register(chartExpressionsPlugin);
 registry.register(canvasPlugin);
+registry.register(mapsPlugin);
+registry.register(drilldownsPlugin);
+registry.register(linksPlugin);
+registry.register(eventAnnotationsPlugin);
+registry.register(imageEmbeddablePlugin);
 
 registry.setup({ http });
 
