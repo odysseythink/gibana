@@ -28,6 +28,7 @@ import { uptimePlugin } from '../plugins/uptime/index';
 import { casesPlugin } from '../plugins/cases/index';
 import { inspectorPlugin } from '../plugins/inspector/index';
 import { unifiedSearchPlugin } from '../plugins/unified_search/index';
+import { lensPlugin } from '../plugins/lens';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -49,6 +50,7 @@ registry.register(uptimePlugin);
 registry.register(casesPlugin);
 registry.register(inspectorPlugin);
 registry.register(unifiedSearchPlugin);
+registry.register(lensPlugin);
 
 registry.setup({ http });
 
