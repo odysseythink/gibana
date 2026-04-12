@@ -30,6 +30,8 @@ import { inspectorPlugin } from '../plugins/inspector/index';
 import { unifiedSearchPlugin } from '../plugins/unified_search/index';
 import { lensPlugin } from '../plugins/lens';
 import { esqlPlugin } from '../plugins/esql';
+import { controlsPlugin } from '../plugins/controls';
+import { chartExpressionsPlugin } from '../plugins/chart_expressions';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -53,6 +55,8 @@ registry.register(inspectorPlugin);
 registry.register(unifiedSearchPlugin);
 registry.register(lensPlugin);
 registry.register(esqlPlugin);
+registry.register(controlsPlugin);
+registry.register(chartExpressionsPlugin);
 
 registry.setup({ http });
 
