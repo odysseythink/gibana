@@ -71,6 +71,24 @@ import { searchNotebooksPlugin } from '../plugins/search_notebooks/index';
 import { searchInferencePlugin } from '../plugins/search_inference/index';
 import { searchNavPlugin } from '../plugins/search_nav/index';
 import { searchAssistantPlugin } from '../plugins/search_assistant/index';
+// Wave 11: Admin & Ops
+import { reportingPlugin } from '../plugins/reporting/index';
+import { licensingPlugin } from '../plugins/licensing/index';
+import { monitoringFullPlugin } from '../plugins/monitoring_full/index';
+import { upgradeAssistantPlugin } from '../plugins/upgrade_assistant/index';
+import { logstashPlugin } from '../plugins/logstash/index';
+import { grokDebuggerPlugin } from '../plugins/grok_debugger/index';
+import { painlessLabPlugin } from '../plugins/painless_lab/index';
+import { searchProfilerPlugin } from '../plugins/search_profiler/index';
+import { bannersPlugin } from '../plugins/banners/index';
+import { dataUsagePlugin } from '../plugins/data_usage/index';
+// Wave 12: Polish & Parity
+import { newsfeedPlugin } from '../plugins/newsfeed/index';
+import { telemetryPlugin } from '../plugins/telemetry/index';
+import { savedObjectsTaggingPlugin } from '../plugins/saved_objects_tagging/index';
+import { sharePlugin } from '../plugins/share/index';
+import { globalSearchPlugin } from '../plugins/global_search/index';
+import { workplaceAIPlugin } from '../plugins/workplace_ai/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -135,6 +153,24 @@ registry.register(searchNotebooksPlugin);
 registry.register(searchInferencePlugin);
 registry.register(searchNavPlugin);
 registry.register(searchAssistantPlugin);
+// Wave 11: Admin & Ops
+registry.register(reportingPlugin);
+registry.register(licensingPlugin);
+registry.register(monitoringFullPlugin);
+registry.register(upgradeAssistantPlugin);
+registry.register(logstashPlugin);
+registry.register(grokDebuggerPlugin);
+registry.register(painlessLabPlugin);
+registry.register(searchProfilerPlugin);
+registry.register(bannersPlugin);
+registry.register(dataUsagePlugin);
+// Wave 12: Polish & Parity
+registry.register(newsfeedPlugin);
+registry.register(telemetryPlugin);
+registry.register(savedObjectsTaggingPlugin);
+registry.register(sharePlugin);
+registry.register(globalSearchPlugin);
+registry.register(workplaceAIPlugin);
 
 registry.setup({ http });
 
