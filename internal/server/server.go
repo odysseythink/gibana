@@ -8,20 +8,18 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/odysseythink/gibana/internal/alerts"
 	"github.com/odysseythink/gibana/internal/config"
-	"github.com/odysseythink/gibana/internal/uptime"
+	pluginpkg "github.com/odysseythink/gibana/internal/plugin"
 )
 
 type Server struct {
-	httpServer      *http.Server
-	config          *config.Config
-	scheduler       *alerts.Scheduler
-	uptimeScheduler *uptime.Scheduler
+	httpServer *http.Server
+	config     *config.Config
+	registry   *pluginpkg.Registry
 }
 
 func New(cfg *config.Config, devMode bool) *Server {
-	router, scheduler, uptimeScheduler := NewRouter(cfg, devMode)
+	router, registry := NewRouter(cfg, devMode)
 
 	if !devMode {
 		// Serve embedded frontend for non-dev mode
@@ -36,30 +34,21 @@ func New(cfg *config.Config, devMode bool) *Server {
 			WriteTimeout: 60 * time.Second,
 			IdleTimeout:  120 * time.Second,
 		},
-		config:          cfg,
-		scheduler:       scheduler,
-		uptimeScheduler: uptimeScheduler,
+		config:   cfg,
+		registry: registry,
 	}
 }
 
 func (s *Server) Start() error {
 	slog.Info("Kibana-Go starting", "addr", s.httpServer.Addr)
-	if s.scheduler != nil {
-		s.scheduler.Start(context.Background())
-	}
-	if s.uptimeScheduler != nil {
-		s.uptimeScheduler.Start(context.Background())
+	if err := s.registry.Start(pluginpkg.StartContext{}); err != nil {
+		return fmt.Errorf("plugin start failed: %w", err)
 	}
 	return s.httpServer.ListenAndServe()
 }
 
 func (s *Server) Shutdown(ctx context.Context) error {
 	slog.Info("Kibana-Go shutting down")
-	if s.uptimeScheduler != nil {
-		s.uptimeScheduler.Stop()
-	}
-	if s.scheduler != nil {
-		s.scheduler.Stop()
-	}
+	s.registry.Stop(ctx)
 	return s.httpServer.Shutdown(ctx)
 }
