@@ -63,6 +63,14 @@ import { cloudSecurityPlugin } from '../plugins/cloud_security/index';
 import { kubernetesSecurityPlugin } from '../plugins/kubernetes_security/index';
 import { sessionViewPlugin } from '../plugins/session_view/index';
 import { listsPlugin } from '../plugins/lists/index';
+import { enterpriseSearchPlugin } from '../plugins/enterprise_search/index';
+import { searchPlaygroundPlugin } from '../plugins/search_playground/index';
+import { searchQueryRulesPlugin } from '../plugins/search_query_rules/index';
+import { searchSynonymsPlugin } from '../plugins/search_synonyms/index';
+import { searchNotebooksPlugin } from '../plugins/search_notebooks/index';
+import { searchInferencePlugin } from '../plugins/search_inference/index';
+import { searchNavPlugin } from '../plugins/search_nav/index';
+import { searchAssistantPlugin } from '../plugins/search_assistant/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -119,6 +127,14 @@ registry.register(cloudSecurityPlugin);
 registry.register(kubernetesSecurityPlugin);
 registry.register(sessionViewPlugin);
 registry.register(listsPlugin);
+registry.register(enterpriseSearchPlugin);
+registry.register(searchPlaygroundPlugin);
+registry.register(searchQueryRulesPlugin);
+registry.register(searchSynonymsPlugin);
+registry.register(searchNotebooksPlugin);
+registry.register(searchInferencePlugin);
+registry.register(searchNavPlugin);
+registry.register(searchAssistantPlugin);
 
 registry.setup({ http });
 

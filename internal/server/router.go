@@ -14,16 +14,26 @@ import (
 	"github.com/odysseythink/gibana/internal/config"
 	"github.com/odysseythink/gibana/internal/connectors"
 	"github.com/odysseythink/gibana/internal/dataview"
+	"github.com/odysseythink/gibana/internal/fleet"
 	"github.com/odysseythink/gibana/internal/httpx"
 	"github.com/odysseythink/gibana/internal/indexmgmt"
+	"github.com/odysseythink/gibana/internal/inference"
 	"github.com/odysseythink/gibana/internal/infra"
 	"github.com/odysseythink/gibana/internal/ingest"
+	"github.com/odysseythink/gibana/internal/licensing"
+	"github.com/odysseythink/gibana/internal/logstash"
+	"github.com/odysseythink/gibana/internal/ml"
+	monitoring_full "github.com/odysseythink/gibana/internal/monitoring_full"
 	pluginpkg "github.com/odysseythink/gibana/internal/plugin"
 	"github.com/odysseythink/gibana/internal/proxy"
 	"github.com/odysseythink/gibana/internal/reindex"
 	"github.com/odysseythink/gibana/internal/remoteclusters"
+	"github.com/odysseythink/gibana/internal/reporting"
+	"github.com/odysseythink/gibana/internal/sampledata"
 	"github.com/odysseythink/gibana/internal/savedobj"
 	"github.com/odysseythink/gibana/internal/security"
+	"github.com/odysseythink/gibana/internal/search_rules"
+	"github.com/odysseythink/gibana/internal/search_synonyms"
 	"github.com/odysseythink/gibana/internal/security_solution"
 	"github.com/odysseythink/gibana/internal/snapshot"
 	"github.com/odysseythink/gibana/internal/spaces"
@@ -31,6 +41,7 @@ import (
 	"github.com/odysseythink/gibana/internal/stackmgmt"
 	statusPlugin "github.com/odysseythink/gibana/internal/status"
 	"github.com/odysseythink/gibana/internal/synthetics"
+	"github.com/odysseythink/gibana/internal/upgrade"
 	"github.com/odysseythink/gibana/internal/uptime"
 	"github.com/odysseythink/gibana/internal/watcher"
 )
@@ -121,6 +132,17 @@ func NewRouter(cfg *config.Config, devMode bool) (chi.Router, *pluginpkg.Registr
 	registry.Register(&infra.Plugin{})
 	registry.Register(&synthetics.Plugin{})
 	registry.Register(&security_solution.Plugin{})
+	registry.Register(&reporting.Plugin{})
+	registry.Register(&licensing.Plugin{})
+	registry.Register(&monitoring_full.Plugin{})
+	registry.Register(&upgrade.Plugin{})
+	registry.Register(&logstash.Plugin{})
+	registry.Register(&ml.Plugin{})
+	registry.Register(&inference.Plugin{})
+	registry.Register(&fleet.Plugin{})
+	registry.Register(&sampledata.Plugin{})
+	registry.Register(&search_rules.Plugin{})
+	registry.Register(&search_synonyms.Plugin{})
 
 	setupCtx := pluginpkg.SetupContext{
 		Router:   protectedRouter,
