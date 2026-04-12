@@ -38,6 +38,9 @@ import { drilldownsPlugin } from '../plugins/drilldowns';
 import { linksPlugin } from '../plugins/links';
 import { eventAnnotationsPlugin } from '../plugins/event_annotations';
 import { imageEmbeddablePlugin } from '../plugins/image_embeddable';
+import { ilmPlugin } from '../plugins/ilm/index';
+import { transformsPlugin } from '../plugins/transforms/index';
+import { rollupsPlugin } from '../plugins/rollups/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -69,6 +72,9 @@ registry.register(drilldownsPlugin);
 registry.register(linksPlugin);
 registry.register(eventAnnotationsPlugin);
 registry.register(imageEmbeddablePlugin);
+registry.register(ilmPlugin);
+registry.register(transformsPlugin);
+registry.register(rollupsPlugin);
 
 registry.setup({ http });
 
