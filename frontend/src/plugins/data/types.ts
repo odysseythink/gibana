@@ -152,3 +152,6 @@ export interface SearchSourceFields {
   _source?: boolean | string[];
   highlight?: Record<string, unknown>;
 }
+
+// Re-export from expressions
+export type { Datatable, DatatableColumn, DatatableRow } from '../expressions/types';
