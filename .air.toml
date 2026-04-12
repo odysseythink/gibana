@@ -1,0 +1,11 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+cmd = "go build -o ./tmp/gibana ./cmd/gibana"
+bin = "./tmp/gibana --dev"
+include_ext = ["go"]
+exclude_dir = ["tmp", "frontend", "node_modules"]
+
+[misc]
+clean_on_exit = true
