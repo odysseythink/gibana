@@ -26,6 +26,7 @@ import { alertsPlugin } from '../plugins/alerts/index';
 import { logsPlugin } from '../plugins/logs/index';
 import { uptimePlugin } from '../plugins/uptime/index';
 import { casesPlugin } from '../plugins/cases/index';
+import { inspectorPlugin } from '../plugins/inspector/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -45,6 +46,7 @@ registry.register(alertsPlugin);
 registry.register(logsPlugin);
 registry.register(uptimePlugin);
 registry.register(casesPlugin);
+registry.register(inspectorPlugin);
 
 registry.setup({ http });
 
