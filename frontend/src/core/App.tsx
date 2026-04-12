@@ -89,6 +89,16 @@ import { savedObjectsTaggingPlugin } from '../plugins/saved_objects_tagging/inde
 import { sharePlugin } from '../plugins/share/index';
 import { globalSearchPlugin } from '../plugins/global_search/index';
 import { workplaceAIPlugin } from '../plugins/workplace_ai/index';
+// Wave 9: ML & AI
+import { mlPlugin } from '../plugins/ml/index';
+import { aiopsPlugin } from '../plugins/aiops/index';
+import { aiAssistantPlugin } from '../plugins/ai_assistant/index';
+import { inferencePlugin } from '../plugins/inference/index';
+// Wave 10: Fleet & Integrations
+import { fleetPlugin } from '../plugins/fleet/index';
+import { integrationsPlugin } from '../plugins/integrations/index';
+import { fileUploadPlugin } from '../plugins/file_upload/index';
+import { sampleDataPlugin } from '../plugins/sample_data/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -171,6 +181,16 @@ registry.register(savedObjectsTaggingPlugin);
 registry.register(sharePlugin);
 registry.register(globalSearchPlugin);
 registry.register(workplaceAIPlugin);
+// Wave 9: ML & AI
+registry.register(mlPlugin);
+registry.register(aiopsPlugin);
+registry.register(aiAssistantPlugin);
+registry.register(inferencePlugin);
+// Wave 10: Fleet & Integrations
+registry.register(fleetPlugin);
+registry.register(integrationsPlugin);
+registry.register(fileUploadPlugin);
+registry.register(sampleDataPlugin);
 
 registry.setup({ http });
 
