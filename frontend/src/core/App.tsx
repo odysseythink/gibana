@@ -29,6 +29,7 @@ import { casesPlugin } from '../plugins/cases/index';
 import { inspectorPlugin } from '../plugins/inspector/index';
 import { unifiedSearchPlugin } from '../plugins/unified_search/index';
 import { lensPlugin } from '../plugins/lens';
+import { esqlPlugin } from '../plugins/esql';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -51,6 +52,7 @@ registry.register(casesPlugin);
 registry.register(inspectorPlugin);
 registry.register(unifiedSearchPlugin);
 registry.register(lensPlugin);
+registry.register(esqlPlugin);
 
 registry.setup({ http });
 
