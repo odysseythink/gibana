@@ -8,14 +8,19 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/odysseythink/gibana/internal/alerts"
 	"github.com/odysseythink/gibana/internal/cases"
+	"github.com/odysseythink/gibana/internal/ccr"
 	"github.com/odysseythink/gibana/internal/config"
 	"github.com/odysseythink/gibana/internal/dataview"
 	"github.com/odysseythink/gibana/internal/httpx"
 	"github.com/odysseythink/gibana/internal/indexmgmt"
+	"github.com/odysseythink/gibana/internal/ingest"
 	pluginpkg "github.com/odysseythink/gibana/internal/plugin"
 	"github.com/odysseythink/gibana/internal/proxy"
+	"github.com/odysseythink/gibana/internal/reindex"
+	"github.com/odysseythink/gibana/internal/remoteclusters"
 	"github.com/odysseythink/gibana/internal/savedobj"
 	"github.com/odysseythink/gibana/internal/security"
+	"github.com/odysseythink/gibana/internal/snapshot"
 	"github.com/odysseythink/gibana/internal/spaces"
 	"github.com/odysseythink/gibana/internal/stackmgmt"
 	statusPlugin "github.com/odysseythink/gibana/internal/status"
@@ -95,6 +100,11 @@ func NewRouter(cfg *config.Config, devMode bool) (chi.Router, *pluginpkg.Registr
 	registry.Register(&cases.Plugin{})
 	registry.Register(&alerts.Plugin{})
 	registry.Register(&uptime.Plugin{})
+	registry.Register(&ingest.Plugin{})
+	registry.Register(&snapshot.Plugin{})
+	registry.Register(&ccr.Plugin{})
+	registry.Register(&remoteclusters.Plugin{})
+	registry.Register(&reindex.Plugin{})
 
 	setupCtx := pluginpkg.SetupContext{
 		Router:   protectedRouter,

@@ -41,6 +41,11 @@ import { imageEmbeddablePlugin } from '../plugins/image_embeddable';
 import { ilmPlugin } from '../plugins/ilm/index';
 import { transformsPlugin } from '../plugins/transforms/index';
 import { rollupsPlugin } from '../plugins/rollups/index';
+import { ingestPipelinesPlugin } from '../plugins/ingest_pipelines/index';
+import { snapshotRestorePlugin } from '../plugins/snapshot_restore/index';
+import { ccrPlugin } from '../plugins/ccr/index';
+import { remoteClustersPlugin } from '../plugins/remote_clusters/index';
+import { reindexPlugin } from '../plugins/reindex/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
@@ -75,6 +80,11 @@ registry.register(imageEmbeddablePlugin);
 registry.register(ilmPlugin);
 registry.register(transformsPlugin);
 registry.register(rollupsPlugin);
+registry.register(ingestPipelinesPlugin);
+registry.register(snapshotRestorePlugin);
+registry.register(ccrPlugin);
+registry.register(remoteClustersPlugin);
+registry.register(reindexPlugin);
 
 registry.setup({ http });
 
