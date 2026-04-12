@@ -23,13 +23,15 @@ import { useChrome } from '../services/chrome';
 import { Toast } from '../services/notifications';
 import { listSpaces } from '../plugins/spaces/service';
 import { useSpace } from '../services/spaces';
+import type { PluginRegistry } from './plugin-registry';
 
 interface ChromeProps {
+  registry: PluginRegistry;
   toasts: Toast[];
   onDismissToast: (id: string) => void;
 }
 
-export function Chrome({ toasts, onDismissToast }: ChromeProps) {
+export function Chrome({ registry, toasts, onDismissToast }: ChromeProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const { breadcrumbs, navIsOpen, setNavIsOpen } = useChrome();
@@ -44,31 +46,24 @@ export function Chrome({ toasts, onDismissToast }: ChromeProps) {
   const activeSpace = spaces.find(s => s.id === currentSpace);
   const disabledFeatures = activeSpace?.disabledFeatures || [];
 
-  const allNavItems = [
-    { id: 'home', label: 'Home', iconType: 'home', onClick: () => navigate('/app/home'), isActive: location.pathname === '/app/home' },
-    { id: 'discover', label: 'Discover', iconType: 'discoverApp', onClick: () => navigate('/app/discover'), isActive: location.pathname === '/app/discover' },
-    { id: 'dashboard', label: 'Dashboard', iconType: 'dashboardApp', onClick: () => navigate('/app/dashboards'), isActive: location.pathname.startsWith('/app/dashboards') },
-    { id: 'visualize', label: 'Visualize', iconType: 'visualizeApp', onClick: () => navigate('/app/visualize'), isActive: location.pathname.startsWith('/app/visualize') },
-    { id: 'dev_tools', label: 'Dev Tools', iconType: 'devToolsApp', onClick: () => navigate('/app/dev_tools'), isActive: location.pathname === '/app/dev_tools' },
-    { id: 'logs', label: 'Logs', iconType: 'logsApp', onClick: () => navigate('/app/observability/logs'), isActive: location.pathname.startsWith('/app/observability/logs') },
-    { id: 'uptime', label: 'Uptime', iconType: 'uptimeApp', onClick: () => navigate('/app/observability/uptime'), isActive: location.pathname.startsWith('/app/observability/uptime') },
-    { id: 'cases', label: 'Cases', iconType: 'casesApp', onClick: () => navigate('/app/cases'), isActive: location.pathname.startsWith('/app/cases') },
-  ];
+  // Build nav lists from the plugin registry, filtered by disabledFeatures
+  const allRegistryNavItems = registry.getNavItems();
 
-  const allManagementItems = [
-    { id: 'data_views', label: 'Data Views', iconType: 'indexPatternApp', onClick: () => navigate('/app/management/kibana/dataViews'), isActive: location.pathname.includes('dataViews') },
-    { id: 'index_management', label: 'Index Management', iconType: 'indexSettings', onClick: () => navigate('/app/management/data/index_management'), isActive: location.pathname.includes('/index_management') },
-    { id: 'saved_objects', label: 'Saved Objects', iconType: 'save', onClick: () => navigate('/app/management/kibana/objects'), isActive: location.pathname.includes('/objects') },
-    { id: 'spaces', label: 'Spaces', iconType: 'spacesApp', onClick: () => navigate('/app/management/kibana/spaces'), isActive: location.pathname.includes('/spaces') },
-    { id: 'advanced_settings', label: 'Advanced Settings', iconType: 'gear', onClick: () => navigate('/app/management/kibana/settings'), isActive: location.pathname.includes('/kibana/settings') },
-    { id: 'users', label: 'Users', iconType: 'user', onClick: () => navigate('/app/management/security/users'), isActive: location.pathname.includes('/security/users') },
-    { id: 'roles', label: 'Roles', iconType: 'users', onClick: () => navigate('/app/management/security/roles'), isActive: location.pathname.includes('/security/roles') },
-    { id: 'monitoring', label: 'Monitoring', iconType: 'monitoringApp', onClick: () => navigate('/app/management/monitoring'), isActive: location.pathname.includes('/monitoring') },
-    { id: 'alerts', label: 'Alerts', iconType: 'bell', onClick: () => navigate('/app/alerts'), isActive: location.pathname.startsWith('/app/alerts') },
-  ];
+  const toListItem = (item: ReturnType<PluginRegistry['getNavItems']>[number]) => ({
+    id: item.id,
+    label: item.label,
+    iconType: item.icon,
+    onClick: () => navigate(item.path),
+    isActive: location.pathname.startsWith(item.path),
+  });
 
-  const navItems = allNavItems.filter(item => !disabledFeatures.includes(item.id));
-  const managementItems = allManagementItems.filter(item => !disabledFeatures.includes(item.id));
+  const navItems = allRegistryNavItems
+    .filter((item) => item.group === 'analytics' && !disabledFeatures.includes(item.id))
+    .map(toListItem);
+
+  const managementItems = allRegistryNavItems
+    .filter((item) => item.group === 'management' && !disabledFeatures.includes(item.id))
+    .map(toListItem);
 
   return (
     <>
