@@ -83,9 +83,9 @@ export default function NotebooksPage() {
         updateCell(cell.id, { running: false, error: 'Invalid JSON in cell' });
         return;
       }
-      const resp = await http.post<{ hits: unknown; took: number }>(
+      const resp = await http.fetch<{ hits: unknown; took: number }>(
         '/internal/search/es',
-        { index, body }
+        { method: 'POST', body: { index, body } }
       );
       updateCell(cell.id, { running: false, output: JSON.stringify(resp, null, 2) });
     } catch (e: unknown) {

@@ -48,7 +48,7 @@ export default function SynonymsPage() {
     setLoading(true);
     setError(null);
     try {
-      const resp = await http.get<{ results: SynonymSet[] }>('/api/search/synonyms');
+      const resp = await http.fetch<{ results: SynonymSet[] }>('/api/search/synonyms');
       setSets(resp.results ?? []);
     } catch {
       setSets([]);
@@ -73,8 +73,9 @@ export default function SynonymsPage() {
     if (!newSetId) return;
     setSaving(true);
     try {
-      await http.put(`/api/search/synonyms/${newSetId}`, {
-        synonyms_set: parseSynonyms(newSynonyms),
+      await http.fetch(`/api/search/synonyms/${newSetId}`, {
+        method: 'PUT',
+        body: { synonyms_set: parseSynonyms(newSynonyms) },
       });
       setShowModal(false);
       setNewSetId('');
@@ -90,7 +91,7 @@ export default function SynonymsPage() {
   const handleDelete = async (id: string) => {
     if (!window.confirm(`Delete synonym set "${id}"?`)) return;
     try {
-      await http.delete(`/api/search/synonyms/${id}`);
+      await http.fetch(`/api/search/synonyms/${id}`, { method: 'DELETE' });
       load();
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Failed to delete');

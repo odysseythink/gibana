@@ -73,7 +73,7 @@ export default function InferencePage() {
   const load = async () => {
     setLoading(true);
     try {
-      const resp = await http.get<{ endpoints: InferenceEndpoint[] }>(
+      const resp = await http.fetch<{ endpoints: InferenceEndpoint[] }>(
         '/internal/search/inference'
       );
       if (resp.endpoints?.length) setEndpoints(resp.endpoints);
@@ -90,10 +90,9 @@ export default function InferencePage() {
     if (!newId) return;
     setSaving(true);
     try {
-      await http.put(`/internal/search/inference/${newTaskType}/${newId}`, {
-        service: newService,
-        service_settings: {},
-        task_settings: {},
+      await http.fetch(`/internal/search/inference/${newTaskType}/${newId}`, {
+        method: 'PUT',
+        body: { service: newService, service_settings: {}, task_settings: {} },
       });
       setShowModal(false);
       setNewId('');
@@ -114,7 +113,7 @@ export default function InferencePage() {
   const handleDelete = async (id: string) => {
     if (!window.confirm(`Delete inference endpoint "${id}"?`)) return;
     try {
-      await http.delete(`/internal/search/inference/${id}`);
+      await http.fetch(`/internal/search/inference/${id}`, { method: 'DELETE' });
       setEndpoints((prev) => prev.filter((e) => e.inference_id !== id));
     } catch {
       setEndpoints((prev) => prev.filter((e) => e.inference_id !== id));

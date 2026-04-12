@@ -90,9 +90,9 @@ export default function PlaygroundPage() {
     setLoading(true);
     setError(null);
     try {
-      const resp = await http.post<{ hits: { hits: SearchResult[]; total: { value: number } }; took: number }>(
+      const resp = await http.fetch<{ hits: { hits: SearchResult[]; total: { value: number } }; took: number }>(
         '/internal/search/es',
-        { index, body: buildBody() }
+        { method: 'POST', body: { index, body: buildBody() } }
       );
       setResults(resp.hits.hits);
       setTook(resp.took);

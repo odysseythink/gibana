@@ -54,7 +54,7 @@ export default function QueryRulesPage() {
     setLoading(true);
     setError(null);
     try {
-      const resp = await http.get<{ rulesets: Ruleset[] }>('/api/search/query_rules');
+      const resp = await http.fetch<{ rulesets: Ruleset[] }>('/api/search/query_rules');
       setRulesets(resp.rulesets ?? []);
     } catch {
       setRulesets([]);
@@ -69,8 +69,9 @@ export default function QueryRulesPage() {
     if (!newRulesetId) return;
     setSaving(true);
     try {
-      await http.put(`/api/search/query_rules/${newRulesetId}`, {
-        rules: [
+      await http.fetch(`/api/search/query_rules/${newRulesetId}`, {
+        method: 'PUT',
+        body: { rules: [
           {
             rule_id: `rule-${Date.now()}`,
             type: newRuleType,
@@ -78,7 +79,7 @@ export default function QueryRulesPage() {
             criteria: [{ type: 'exact', metadata: 'query_string', values: ['example'] }],
             actions: { ids: [] },
           },
-        ],
+        ] },
       });
       setShowModal(false);
       setNewRulesetId('');
@@ -93,7 +94,7 @@ export default function QueryRulesPage() {
   const handleDelete = async (id: string) => {
     if (!window.confirm(`Delete ruleset "${id}"?`)) return;
     try {
-      await http.delete(`/api/search/query_rules/${id}`);
+      await http.fetch(`/api/search/query_rules/${id}`, { method: 'DELETE' });
       load();
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Failed to delete');

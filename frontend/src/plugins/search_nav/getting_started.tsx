@@ -102,7 +102,7 @@ export default function GettingStarted() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { text: 'Search', onClick: () => navigate('/app/search') },
+      { text: 'Search', href: '/app/search' },
       { text: 'Getting Started' },
     ]);
   }, [setBreadcrumbs, navigate]);
