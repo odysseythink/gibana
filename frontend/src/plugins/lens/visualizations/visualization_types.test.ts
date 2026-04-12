@@ -3,6 +3,9 @@ import { xyVisualization } from './xy/xy_visualization';
 import { pieVisualization } from './pie/pie_visualization';
 import { datatableVisualization } from './datatable/datatable_visualization';
 import { metricVisualization } from './metric/metric_visualization';
+import { gaugeVisualization } from './gauge/gauge_visualization';
+import { heatmapVisualization } from './heatmap/heatmap_visualization';
+import { tagcloudVisualization } from './tagcloud/tagcloud_visualization';
 import type { DatasourceColumn, SuggestionContext } from '../types';
 
 const TEST_LAYER_ID = 'layer1';
@@ -85,5 +88,43 @@ describe('Metric visualization', () => {
     expect(suggestions[0].visualizationType).toBe('lnsMetric');
     const state = suggestions[0].visualizationState as { accessor?: string };
     expect(state.accessor).toBe('count_col');
+  });
+});
+
+describe('Gauge visualization', () => {
+  it('getInitialState returns valid state with shape', () => {
+    const state = gaugeVisualization.getInitialState(TEST_LAYER_ID);
+    expect(state.type).toBe('lnsGauge');
+    expect(state.layerId).toBe(TEST_LAYER_ID);
+    expect(state.shape).toBe('horizontalBullet');
+  });
+});
+
+describe('Heatmap visualization', () => {
+  it('getSuggestions scores two-bucket+metric context at 0.5', () => {
+    const columns: DatasourceColumn[] = [
+      makeColumn('col-x', 'terms', 'string', true, 'host'),
+      makeColumn('col-y', 'terms', 'string', true, 'status'),
+      makeColumn('col-v', 'count', 'number', false),
+    ];
+    const context: SuggestionContext = { columns, layerId: TEST_LAYER_ID, changeType: 'initial' };
+    const suggestions = heatmapVisualization.getSuggestions(context);
+    expect(suggestions).toHaveLength(1);
+    expect(suggestions[0].score).toBe(0.5);
+    expect(suggestions[0].visualizationType).toBe('lnsHeatmap');
+  });
+});
+
+describe('Tagcloud visualization', () => {
+  it('getSuggestions scores terms+metric context at 0.3', () => {
+    const columns: DatasourceColumn[] = [
+      makeColumn('col-tag', 'terms', 'string', true, 'host.keyword'),
+      makeColumn('col-val', 'count', 'number', false),
+    ];
+    const context: SuggestionContext = { columns, layerId: TEST_LAYER_ID, changeType: 'initial' };
+    const suggestions = tagcloudVisualization.getSuggestions(context);
+    expect(suggestions).toHaveLength(1);
+    expect(suggestions[0].score).toBe(0.3);
+    expect(suggestions[0].visualizationType).toBe('lnsTagcloud');
   });
 });
