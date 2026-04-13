@@ -51,7 +51,7 @@ export function ImportFlyout({ onClose, onSuccess }: Props) {
       </EuiFlyoutHeader>
       <EuiFlyoutBody>
         <EuiText size="s">
-          <p>Upload an <code>.ndjson</code> file exported from another Kibana-Go instance (or real Kibana).</p>
+          <p>Upload an <code>.ndjson</code> file exported from another Gibana instance (or real Gibana).</p>
         </EuiText>
         <EuiSpacer />
         <EuiFilePicker

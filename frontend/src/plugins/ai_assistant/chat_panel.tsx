@@ -33,7 +33,7 @@ const ASSISTANT_GREETINGS = [
 const MOCK_RESPONSES: Array<[RegExp, string]> = [
   [/anomal/i, "Anomaly detection in Elastic ML uses unsupervised machine learning to detect unusual data points. You can create an anomaly detection job under Machine Learning > Anomaly Detection."],
   [/fleet/i, "Fleet lets you manage Elastic Agents at scale. You can enroll agents, assign policies, and monitor agent status from the Fleet section."],
-  [/kql/i, "KQL (Kibana Query Language) syntax example: `status:200 AND method:GET`. Use wildcards like `host.name:web-*` to match multiple hosts."],
+  [/gql/i, "GQL (Gibana Query Language) syntax example: `status:200 AND method:GET`. Use wildcards like `host.name:web-*` to match multiple hosts."],
   [/log/i, "To analyze logs, try the Logs section or use Discover with a logs-* data view. You can also use Log Rate Analysis in AIOps to find unusual spikes."],
   [/esql|es\|ql/i, "ES|QL is Elasticsearch's new piped query language. Example: `FROM logs-* | WHERE status >= 400 | STATS count = COUNT() BY host.name | SORT count DESC`"],
 ];

@@ -9,12 +9,12 @@ export const dataViewsPlugin: PluginDefinition = {
   title: 'Data Views',
   dependencies: [],
   routes: [
-    { path: '/app/management/kibana/dataViews', component: DataViewList },
-    { path: '/app/management/kibana/dataViews/create', component: DataViewEditor },
-    { path: '/app/management/kibana/dataViews/:id', component: DataViewEditor },
+    { path: '/app/management/gibana/dataViews', component: DataViewList },
+    { path: '/app/management/gibana/dataViews/create', component: DataViewEditor },
+    { path: '/app/management/gibana/dataViews/:id', component: DataViewEditor },
   ],
   navItems: [
-    { id: 'data_views', label: 'Data Views', path: '/app/management/kibana/dataViews', group: 'management', icon: 'indexPatternApp', order: 10 },
+    { id: 'data_views', label: 'Data Views', path: '/app/management/gibana/dataViews', group: 'management', icon: 'indexPatternApp', order: 10 },
   ],
   setup(_core) { return {}; },
   start(_core) { return {}; },

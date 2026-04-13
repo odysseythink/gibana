@@ -12,7 +12,7 @@ const (
 )
 
 // Rule is a scheduled alert definition. Stored as a `rule` saved object,
-// space-scoped like every other Kibana-Go saved object.
+// space-scoped like every other Gibana saved object.
 type Rule struct {
 	ID          string `json:"id"`
 	Name        string `json:"name"`

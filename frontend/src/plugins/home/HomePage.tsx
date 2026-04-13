@@ -22,7 +22,7 @@ export default function HomePage() {
     setBreadcrumbs([]);
   }, [setBreadcrumbs]);
 
-  const recentItems = JSON.parse(localStorage.getItem('kibana-recent') || '[]');
+  const recentItems = JSON.parse(localStorage.getItem('gibana-recent') || '[]');
   const isFirstTime = recentItems.length === 0;
 
   const steps = [
@@ -34,7 +34,7 @@ export default function HomePage() {
   return (
     <EuiPageTemplate.Section>
       <EuiTitle size="l">
-        <h1>{isFirstTime ? 'Welcome to Kibana' : 'Welcome back'}</h1>
+        <h1>{isFirstTime ? 'Welcome to Gibana' : 'Welcome back'}</h1>
       </EuiTitle>
       <EuiSpacer size="l" />
 
@@ -76,7 +76,7 @@ export default function HomePage() {
             icon={<EuiIcon type="indexPatternApp" size="xl" />}
             title="Add data"
             description="Create a data view"
-            onClick={() => navigate('/app/management/kibana/dataViews/create')}
+            onClick={() => navigate('/app/management/gibana/dataViews/create')}
           />
         </EuiFlexItem>
         <EuiFlexItem>
@@ -84,7 +84,7 @@ export default function HomePage() {
             icon={<EuiIcon type="managementApp" size="xl" />}
             title="Manage"
             description="Stack Management"
-            onClick={() => navigate('/app/management/kibana/dataViews')}
+            onClick={() => navigate('/app/management/gibana/dataViews')}
           />
         </EuiFlexItem>
       </EuiFlexGroup>

@@ -10,7 +10,7 @@ import (
 )
 
 // DataPlugin registers backend expression functions for the data plugin.
-// It registers esaggs, esdocs, and kibana_context into the provided
+// It registers esaggs, esdocs, and gibana_context into the provided
 // FunctionRegistry during Setup.
 type DataPlugin struct {
 	funcRegistry *expressions.FunctionRegistry
@@ -33,7 +33,7 @@ func (p *DataPlugin) ID() string { return "data" }
 // Dependencies implements plugin.Plugin.
 func (p *DataPlugin) Dependencies() []string { return nil }
 
-// Setup registers the esaggs, esdocs, and kibana_context expression functions.
+// Setup registers the esaggs, esdocs, and gibana_context expression functions.
 // It reads ES connection details from the SetupContext.
 func (p *DataPlugin) Setup(ctx plugin.SetupContext) error {
 	p.esURL = ctx.ESURL
@@ -50,7 +50,7 @@ func (p *DataPlugin) Setup(ctx plugin.SetupContext) error {
 
 	p.funcRegistry.Register(NewEsaggsFunction(p.esURL, p.client, p.esUser, p.esPass))
 	p.funcRegistry.Register(NewEsdocsFunction(p.esURL, p.client, p.esUser, p.esPass))
-	p.funcRegistry.Register(NewKibanaContextFunction())
+	p.funcRegistry.Register(NewGibanaContextFunction())
 
 	return nil
 }

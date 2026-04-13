@@ -15,7 +15,7 @@ type Plugin struct {
 }
 
 func (p *Plugin) ID() string             { return "fleet" }
-func (p *Plugin) Dependencies() []string { return []string{"savedobj"} }
+func (p *Plugin) Dependencies() []string { return []string{"saved_objects"} }
 
 func (p *Plugin) Setup(ctx pluginpkg.SetupContext) error {
 	store := savedobj.NewStore(ctx.ESURL, ctx.ESClient, ctx.ESUser, ctx.ESPass)

@@ -9,7 +9,7 @@ import (
 
 func TestLoadValidConfig(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "kibana.yml")
+	path := filepath.Join(dir, "gibana.yml")
 	os.WriteFile(path, []byte(`
 server:
   port: 5601
@@ -17,7 +17,7 @@ server:
 elasticsearch:
   hosts:
     - "http://localhost:9200"
-  username: "kibana_system"
+  username: "gibana_system"
   password: "changeme"
   requestTimeout: 30000
 logging:
@@ -47,7 +47,7 @@ security:
 }
 
 func TestLoadMissingFileReturnsDefaults(t *testing.T) {
-	cfg, err := Load("/nonexistent/kibana.yml")
+	cfg, err := Load("/nonexistent/gibana.yml")
 	if err != nil {
 		t.Fatalf("unexpected error for missing file: %v", err)
 	}
@@ -61,11 +61,11 @@ func TestLoadMissingFileReturnsDefaults(t *testing.T) {
 
 func TestLoadEnvOverrides(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "kibana.yml")
+	path := filepath.Join(dir, "gibana.yml")
 	os.WriteFile(path, []byte("server:\n  port: 5601\n"), 0644)
 
-	t.Setenv("KIBANA_SERVER_PORT", "9999")
-	t.Setenv("KIBANA_ELASTICSEARCH_HOSTS", "http://es1:9200,http://es2:9200")
+	t.Setenv("GIBANA_SERVER_PORT", "9999")
+	t.Setenv("GIBANA_ELASTICSEARCH_HOSTS", "http://es1:9200,http://es2:9200")
 
 	cfg, err := Load(path)
 	if err != nil {
@@ -81,7 +81,7 @@ func TestLoadEnvOverrides(t *testing.T) {
 
 func TestLoadInvalidYAML(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "kibana.yml")
+	path := filepath.Join(dir, "gibana.yml")
 	os.WriteFile(path, []byte("{{invalid yaml"), 0644)
 
 	_, err := Load(path)

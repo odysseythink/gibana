@@ -7,8 +7,8 @@ import (
 func TestFeatureRegistry(t *testing.T) {
 	r := NewRegistry()
 
-	r.Register(Feature{ID: "discover", Name: "Discover", Category: "kibana"})
-	r.Register(Feature{ID: "dashboard", Name: "Dashboard", Category: "kibana"})
+	r.Register(Feature{ID: "discover", Name: "Discover", Category: "gibana"})
+	r.Register(Feature{ID: "dashboard", Name: "Dashboard", Category: "gibana"})
 
 	all := r.GetAll()
 	if len(all) != 2 {
@@ -31,7 +31,7 @@ func TestFeatureRegistry(t *testing.T) {
 
 func TestFeatureRegistryDuplicate(t *testing.T) {
 	r := NewRegistry()
-	r.Register(Feature{ID: "alerts", Name: "Alerts", Category: "kibana"})
+	r.Register(Feature{ID: "alerts", Name: "Alerts", Category: "gibana"})
 
 	defer func() {
 		if rec := recover(); rec == nil {
@@ -39,5 +39,5 @@ func TestFeatureRegistryDuplicate(t *testing.T) {
 		}
 	}()
 
-	r.Register(Feature{ID: "alerts", Name: "Alerts Duplicate", Category: "kibana"})
+	r.Register(Feature{ID: "alerts", Name: "Alerts Duplicate", Category: "gibana"})
 }

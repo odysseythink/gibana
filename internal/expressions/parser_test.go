@@ -29,15 +29,15 @@ func TestParseSingleFunction(t *testing.T) {
 }
 
 func TestParsePipeline(t *testing.T) {
-	ast, err := Parse(`kibana_context | esaggs index="abc" | metric_vis`)
+	ast, err := Parse(`gibana_context | esaggs index="abc" | metric_vis`)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if len(ast.Chain) != 3 {
 		t.Fatalf("expected 3 functions, got %d", len(ast.Chain))
 	}
-	if ast.Chain[0].Function != "kibana_context" {
-		t.Errorf("expected 'kibana_context', got %q", ast.Chain[0].Function)
+	if ast.Chain[0].Function != "gibana_context" {
+		t.Errorf("expected 'gibana_context', got %q", ast.Chain[0].Function)
 	}
 	if ast.Chain[1].Function != "esaggs" {
 		t.Errorf("expected 'esaggs', got %q", ast.Chain[1].Function)
@@ -137,7 +137,7 @@ func TestParseMultipleSubExpressions(t *testing.T) {
 }
 
 func TestParseNoArgs(t *testing.T) {
-	ast, err := Parse(`kibana_context`)
+	ast, err := Parse(`gibana_context`)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}

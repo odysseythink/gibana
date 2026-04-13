@@ -7,11 +7,11 @@ import (
 	"github.com/odysseythink/gibana/internal/expressions"
 )
 
-func TestKibanaContextFunction_Passthrough(t *testing.T) {
-	fn := NewKibanaContextFunction()
+func TestGibanaContextFunction_Passthrough(t *testing.T) {
+	fn := NewGibanaContextFunction()
 
-	if fn.Name != "kibana_context" {
-		t.Errorf("expected name kibana_context, got %s", fn.Name)
+	if fn.Name != "gibana_context" {
+		t.Errorf("expected name gibana_context, got %s", fn.Name)
 	}
 
 	// Nil input passes through.
@@ -54,8 +54,8 @@ func TestKibanaContextFunction_Passthrough(t *testing.T) {
 	}
 }
 
-func TestKibanaContextFunction_StringInput(t *testing.T) {
-	fn := NewKibanaContextFunction()
+func TestGibanaContextFunction_StringInput(t *testing.T) {
+	fn := NewGibanaContextFunction()
 
 	input := "raw string value"
 	result, err := fn.Fn(context.Background(), input, map[string]interface{}{})

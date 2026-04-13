@@ -59,7 +59,7 @@ export default function SampleDataPage() {
       <EuiTitle><h1>Sample Data</h1></EuiTitle>
       <EuiSpacer size="s" />
       <EuiText color="subdued" size="s">
-        <p>Add sample data to explore Kibana's features without connecting to your own data.</p>
+        <p>Add sample data to explore Gibana's features without connecting to your own data.</p>
       </EuiText>
       <EuiSpacer />
 

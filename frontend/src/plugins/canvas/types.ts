@@ -17,7 +17,7 @@ export interface WorkpadPage {
 
 export interface WorkpadElement {
   id: string;
-  expression: string;   // Kibana expression string
+  expression: string;   // Gibana expression string
   position: ElementPosition;
   filter?: string;
 }

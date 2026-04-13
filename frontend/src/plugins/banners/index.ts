@@ -9,13 +9,13 @@ export const bannersPlugin: PluginDefinition = {
   title: 'Banners',
   dependencies: [],
   routes: [
-    { path: '/app/management/kibana/banners', component: BannerSettingsPage },
+    { path: '/app/management/gibana/banners', component: BannerSettingsPage },
   ],
   navItems: [
     {
       id: 'banners',
       label: 'Banners',
-      path: '/app/management/kibana/banners',
+      path: '/app/management/gibana/banners',
       group: 'management',
       icon: 'visText',
       order: 48,

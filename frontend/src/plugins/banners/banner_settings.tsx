@@ -25,7 +25,7 @@ interface BannerConfig {
   enabled: boolean;
 }
 
-const STORAGE_KEY = 'kibana_banner_config';
+const STORAGE_KEY = 'gibana_banner_config';
 
 function loadConfig(): BannerConfig {
   try {

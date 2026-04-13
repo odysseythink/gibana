@@ -38,15 +38,15 @@ func (h *Handlers) HandleListESNodes(w http.ResponseWriter, r *http.Request) {
 	httpx.RespondJSON(w, http.StatusOK, map[string]interface{}{"nodes": nodes})
 }
 
-// HandleListKibanaInstances handles GET /api/monitoring/v1/clusters/{id}/kibana/instances
-func (h *Handlers) HandleListKibanaInstances(w http.ResponseWriter, r *http.Request) {
+// HandleListGibanaInstances handles GET /api/monitoring/v1/clusters/{id}/gibana/instances
+func (h *Handlers) HandleListGibanaInstances(w http.ResponseWriter, r *http.Request) {
 	_ = chi.URLParam(r, "id")
-	instances, err := h.svc.ListKibanaInstances()
+	instances, err := h.svc.ListGibanaInstances()
 	if err != nil {
 		httpx.RespondError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	httpx.RespondJSON(w, http.StatusOK, map[string]interface{}{"kibana": instances})
+	httpx.RespondJSON(w, http.StatusOK, map[string]interface{}{"gibana": instances})
 }
 
 // HandleListLogstashNodes handles GET /api/monitoring/v1/clusters/{id}/logstash/nodes

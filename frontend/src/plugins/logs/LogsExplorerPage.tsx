@@ -138,7 +138,7 @@ export default function LogsExplorerPage() {
           iconType="logsApp"
           title={<h2>No data views yet</h2>}
           body={<p>Create a data view pointing at your log index to start exploring logs.</p>}
-          actions={<EuiButton fill onClick={() => navigate('/app/management/kibana/dataViews/create')}>Create data view</EuiButton>}
+          actions={<EuiButton fill onClick={() => navigate('/app/management/gibana/dataViews/create')}>Create data view</EuiButton>}
         />
       </EuiPageTemplate.Section>
     );

@@ -23,7 +23,7 @@ func (p *Plugin) Setup(ctx pluginpkg.SetupContext) error {
 	r := ctx.Router
 	r.Get("/api/monitoring/v1/clusters", p.handlers.HandleListClusters)
 	r.Get("/api/monitoring/v1/clusters/{id}/elasticsearch/nodes", p.handlers.HandleListESNodes)
-	r.Get("/api/monitoring/v1/clusters/{id}/kibana/instances", p.handlers.HandleListKibanaInstances)
+	r.Get("/api/monitoring/v1/clusters/{id}/gibana/instances", p.handlers.HandleListGibanaInstances)
 	r.Get("/api/monitoring/v1/clusters/{id}/logstash/nodes", p.handlers.HandleListLogstashNodes)
 
 	return nil

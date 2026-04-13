@@ -11,6 +11,9 @@ import { PluginRegistry } from './plugin-registry';
 
 // Plugin definitions
 import { dataPlugin } from '../plugins/data';
+import { expressionsPlugin } from '../plugins/expressions';
+import { embeddablePlugin } from '../plugins/embeddable';
+import { uiActionsPlugin } from '../plugins/ui_actions';
 import { homePlugin } from '../plugins/home/index';
 import { loginPlugin } from '../plugins/login/index';
 import { discoverPlugin } from '../plugins/discover/index';
@@ -102,6 +105,9 @@ import { sampleDataPlugin } from '../plugins/sample_data/index';
 
 // Build and setup the registry once (module-level singleton)
 const registry = new PluginRegistry();
+registry.register(expressionsPlugin);
+registry.register(embeddablePlugin);
+registry.register(uiActionsPlugin);
 registry.register(dataPlugin);
 registry.register(homePlugin);
 registry.register(loginPlugin);

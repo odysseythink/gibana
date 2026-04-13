@@ -8,10 +8,10 @@ export const savedObjectsPlugin: PluginDefinition = {
   title: 'Saved Objects',
   dependencies: [],
   routes: [
-    { path: '/app/management/kibana/objects', component: SavedObjectsPage },
+    { path: '/app/management/gibana/objects', component: SavedObjectsPage },
   ],
   navItems: [
-    { id: 'saved_objects', label: 'Saved Objects', path: '/app/management/kibana/objects', group: 'management', icon: 'save', order: 30 },
+    { id: 'saved_objects', label: 'Saved Objects', path: '/app/management/gibana/objects', group: 'management', icon: 'save', order: 30 },
   ],
   setup(_core) { return {}; },
   start(_core) { return {}; },

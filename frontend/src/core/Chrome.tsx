@@ -74,12 +74,12 @@ export function Chrome({ registry, toasts, onDismissToast }: ChromeProps) {
               isOpen={navIsOpen}
               onClose={() => setNavIsOpen(false)}
               button={
-                <EuiHeaderLogo iconType="logoKibana" onClick={() => setNavIsOpen(!navIsOpen)}>
-                  Kibana
+                <EuiHeaderLogo iconType="logoGibana" onClick={() => setNavIsOpen(!navIsOpen)}>
+                  Gibana
                 </EuiHeaderLogo>
               }
             >
-              <EuiCollapsibleNavGroup title="Analytics" iconType="logoKibana" isCollapsible>
+              <EuiCollapsibleNavGroup title="Analytics" iconType="logoGibana" isCollapsible>
                 <EuiListGroup listItems={navItems} size="s" />
               </EuiCollapsibleNavGroup>
               <EuiCollapsibleNavGroup title="Management" iconType="managementApp" isCollapsible>
@@ -144,7 +144,7 @@ export function Chrome({ registry, toasts, onDismissToast }: ChromeProps) {
                 <div
                   style={{ padding: 8, cursor: 'pointer', textAlign: 'center', borderTop: '1px solid #eee' }}
                   onClick={() => {
-                    navigate('/app/management/kibana/spaces');
+                    navigate('/app/management/Gibana/spaces');
                     setSpacePopoverOpen(false);
                   }}
                 >

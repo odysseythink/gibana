@@ -151,30 +151,30 @@ func generateSampleDocs(datasetID string, count int) []map[string]interface{} {
 		for i := 0; i < count; i++ {
 			ts := now.Add(-time.Duration(rng.Intn(30*24)) * time.Hour)
 			docs = append(docs, map[string]interface{}{
-				"@timestamp":    ts.UTC().Format(time.RFC3339),
-				"order_id":      fmt.Sprintf("ORD-%06d", rng.Intn(999999)),
-				"customer_id":   fmt.Sprintf("CUST-%04d", rng.Intn(9999)),
-				"total_price":   float64(rng.Intn(50000)) / 100.0,
-				"currency":      "USD",
-				"category":      categories[rng.Intn(len(categories))],
-				"items_count":   rng.Intn(5) + 1,
+				"@timestamp":  ts.UTC().Format(time.RFC3339),
+				"order_id":    fmt.Sprintf("ORD-%06d", rng.Intn(999999)),
+				"customer_id": fmt.Sprintf("CUST-%04d", rng.Intn(9999)),
+				"total_price": float64(rng.Intn(50000)) / 100.0,
+				"currency":    "USD",
+				"category":    categories[rng.Intn(len(categories))],
+				"items_count": rng.Intn(5) + 1,
 			})
 		}
 	case "flights":
 		origins := []string{"JFK", "LAX", "ORD", "ATL", "LHR", "CDG", "NRT"}
-		carriers := []string{"Kibana Airlines", "ES-Air", "Logstash Airways", "Beats Airlines"}
+		carriers := []string{"Gibana Airlines", "ES-Air", "Logstash Airways", "Beats Airlines"}
 		for i := 0; i < count; i++ {
 			ts := now.Add(-time.Duration(rng.Intn(30*24)) * time.Hour)
 			docs = append(docs, map[string]interface{}{
-				"@timestamp":       ts.UTC().Format(time.RFC3339),
-				"FlightNum":        fmt.Sprintf("KA%04d", rng.Intn(9999)),
-				"Origin":           origins[rng.Intn(len(origins))],
-				"Dest":             origins[rng.Intn(len(origins))],
-				"Carrier":          carriers[rng.Intn(len(carriers))],
-				"FlightTimeMin":    float64(rng.Intn(600) + 30),
-				"AvgTicketPrice":   float64(rng.Intn(100000)) / 100.0,
-				"Cancelled":        rng.Intn(10) < 1,
-				"FlightDelayMin":   rng.Intn(120),
+				"@timestamp":     ts.UTC().Format(time.RFC3339),
+				"FlightNum":      fmt.Sprintf("KA%04d", rng.Intn(9999)),
+				"Origin":         origins[rng.Intn(len(origins))],
+				"Dest":           origins[rng.Intn(len(origins))],
+				"Carrier":        carriers[rng.Intn(len(carriers))],
+				"FlightTimeMin":  float64(rng.Intn(600) + 30),
+				"AvgTicketPrice": float64(rng.Intn(100000)) / 100.0,
+				"Cancelled":      rng.Intn(10) < 1,
+				"FlightDelayMin": rng.Intn(120),
 			})
 		}
 	case "logs":
@@ -184,12 +184,12 @@ func generateSampleDocs(datasetID string, count int) []map[string]interface{} {
 			ts := now.Add(-time.Duration(rng.Intn(7*24)) * time.Hour)
 			status := []int{200, 200, 200, 301, 404, 500}[rng.Intn(6)]
 			docs = append(docs, map[string]interface{}{
-				"@timestamp":  ts.UTC().Format(time.RFC3339),
-				"request":     fmt.Sprintf("%s %s HTTP/1.1", methods[rng.Intn(len(methods))], paths[rng.Intn(len(paths))]),
-				"response":    status,
-				"bytes":       rng.Intn(50000),
-				"ip":          fmt.Sprintf("%d.%d.%d.%d", rng.Intn(256), rng.Intn(256), rng.Intn(256), rng.Intn(256)),
-				"agent":       "Mozilla/5.0",
+				"@timestamp": ts.UTC().Format(time.RFC3339),
+				"request":    fmt.Sprintf("%s %s HTTP/1.1", methods[rng.Intn(len(methods))], paths[rng.Intn(len(paths))]),
+				"response":   status,
+				"bytes":      rng.Intn(50000),
+				"ip":         fmt.Sprintf("%d.%d.%d.%d", rng.Intn(256), rng.Intn(256), rng.Intn(256), rng.Intn(256)),
+				"agent":      "Mozilla/5.0",
 			})
 		}
 	}

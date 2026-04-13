@@ -1,4 +1,4 @@
-# gibana → 100% Kibana 9.3.3 UX Parity — Roadmap Master Spec
+# gibana → 100% Gibana 9.3.3 UX Parity — Roadmap Master Spec
 
 - **Date**: 2026-04-11
 - **Status**: Draft — pending user review
@@ -13,14 +13,14 @@ Four decisions were pinned during brainstorming. They are load-bearing. Changing
 
 | # | Axis | Locked choice | Meaning |
 |---|---|---|---|
-| **L1** | Coverage | **A — Literal 100% functional parity with Kibana 9.3.3** | Every user-visible capability that exists in Kibana 9.3.3 must exist in gibana. Partial-coverage options (core-apps-only, single-module) rejected. |
-| **L2** | Compatibility tier | **C — UX-level parity only** | gibana has its own HTTP API and its own saved object schemas. NOT a drop-in replacement for a Kibana deployment: an existing `.kibana` index cannot be "taken over" without re-import. No commitment to preserve Kibana's plugin manifest, Features/Privileges framework, ESO migrations, or plugin DI shape. |
-| **L3** | Backend depth | **2 — UI 100% + external components for heavy backends** | Any Kibana subsystem that contains a heavy backend control plane (Fleet Server, headless-chromium rendering, SIEM detection engine, LLM proxy, MVT tile service, Stack Monitoring collection agent, Canvas expression runtime edge cases) is allowed to depend on an **external component** declared as a first-class external dependency. gibana does not ship its own Fleet Server, headless Chromium fleet, detection engine, LLM runtime, or tile server. |
+| **L1** | Coverage | **A — Literal 100% functional parity with Gibana 9.3.3** | Every user-visible capability that exists in Gibana 9.3.3 must exist in gibana. Partial-coverage options (core-apps-only, single-module) rejected. |
+| **L2** | Compatibility tier | **C — UX-level parity only** | gibana has its own HTTP API and its own saved object schemas. NOT a drop-in replacement for a Gibana deployment: an existing `.gibana` index cannot be "taken over" without re-import. No commitment to preserve Gibana's plugin manifest, Features/Privileges framework, ESO migrations, or plugin DI shape. |
+| **L3** | Backend depth | **2 — UI 100% + external components for heavy backends** | Any Gibana subsystem that contains a heavy backend control plane (Fleet Server, headless-chromium rendering, SIEM detection engine, LLM proxy, MVT tile service, Stack Monitoring collection agent, Canvas expression runtime edge cases) is allowed to depend on an **external component** declared as a first-class external dependency. gibana does not ship its own Fleet Server, headless Chromium fleet, detection engine, LLM runtime, or tile server. |
 | **L4** | Execution cadence | **γ (hybrid) + v-β (AI-agent-driven, rolling milestones)** | Rolling-release milestone train. First milestone is a platform foundation upgrade (P₀) that adds no user-visible surface; subsequent milestones are vertical feature slices (V₁…V₁₅) that each ship a new end-to-end user journey. Exactly one additional platform milestone (P₁) is permitted between V₄ and V₅. AI agents are the primary production force, dispatched in parallel blocks per milestone plan. |
 
 ### 0.1 What this spec IS
 
-- A frozen scope map of Kibana 9.3.3 broken into 18 milestones (17 coded — 2 P-milestones + 15 V-milestones — plus 1 v1.0 acceptance sprint).
+- A frozen scope map of Gibana 9.3.3 broken into 18 milestones (17 coded — 2 P-milestones + 15 V-milestones — plus 1 v1.0 acceptance sprint).
 - The authoritative list of what each milestone ships and what it explicitly does not ship.
 - The cross-cutting rules (external deps, testing, security, i18n, versioning, agent orchestration) that every milestone must follow.
 - The assumptions and risks that may invalidate the roadmap.
@@ -29,19 +29,19 @@ Four decisions were pinned during brainstorming. They are load-bearing. Changing
 
 - An implementation plan. Each milestone gets its own child spec → child plan under `docs/superpowers/specs/` and `docs/superpowers/plans/`.
 - A time estimate. The plan is delivery-ordered, not schedule-ordered. Milestones ship when they pass the four-layer test gate (§5.2), not on a date.
-- A commitment to Kibana storage/API compatibility. That door was closed by L2.
-- A commitment to track Kibana > 9.3.3. The baseline is frozen at 9.3.3 and a specific upstream git commit (§6.1 A3).
+- A commitment to Gibana storage/API compatibility. That door was closed by L2.
+- A commitment to track Gibana > 9.3.3. The baseline is frozen at 9.3.3 and a specific upstream git commit (§6.1 A3).
 
 ### 0.3 Glossary (terms used throughout)
 
 | Term | Meaning |
 |---|---|
 | **P-milestone** | Platform milestone. Adds Tier 0 capability. Ships no new user surface. |
-| **V-milestone** | Vertical milestone. Ships a user-visible feature slice aligned to one or more Kibana 9.3.3 plugins. |
-| **Tier 0–9** | The nine layers of Kibana capability (core platform → core analytics → data mgmt → stack mgmt → alerting → observability → security → ML/AI → enterprise → misc). See §1.2 for list. |
+| **V-milestone** | Vertical milestone. Ships a user-visible feature slice aligned to one or more Gibana 9.3.3 plugins. |
+| **Tier 0–9** | The nine layers of Gibana capability (core platform → core analytics → data mgmt → stack mgmt → alerting → observability → security → ML/AI → enterprise → misc). See §1.2 for list. |
 | **extdep** | External dependency. A service gibana talks to but does not run itself (Fleet Server, Gotenberg, EMS, metricbeat, LLM, etc.). Managed via `internal/extdeps`. |
-| **Walkthrough script** | A step-by-step end-to-end user journey, ported from Kibana 9.3.3, used as the ground-truth "this milestone is aligned" test. |
-| **Known Gap** | A deliberate or discovered case where gibana does not match Kibana 9.3.3. Tracked in a growing log; monotonic growth triggers §5.10 stop condition. |
+| **Walkthrough script** | A step-by-step end-to-end user journey, ported from Gibana 9.3.3, used as the ground-truth "this milestone is aligned" test. |
+| **Known Gap** | A deliberate or discovered case where gibana does not match Gibana 9.3.3. Tracked in a growing log; monotonic growth triggers §5.10 stop condition. |
 | **Window of non-regression** | Existing gibana features behave byte-equivalent before and after a migration (required across P₀ refactors). |
 | **Narrow back-fill** | A V-milestone is allowed to add a *narrow strip* of Tier 0 capability that serves only itself. Wide additions are forbidden (that's what P-milestones are for). |
 
@@ -54,13 +54,13 @@ Four decisions were pinned during brainstorming. They are load-bearing. Changing
 Two classes of milestone exist. They have different acceptance criteria, different pacing, and different agent-dispatch patterns. Mixing them is forbidden.
 
 - **P-milestone (Platform).** Adds or deepens Tier 0 capability. Acceptance criterion: *"the platform gains capability X, and all existing gibana features run on top of X without regression."* No new user surface. Only two P-milestones are allowed on the entire roadmap: **P₀ (v0.1)** and **P₁ (v0.6)**.
-- **V-milestone (Vertical).** Ships a user-visible slice aligned to Kibana 9.3.3. Acceptance criterion: *"this user journey works end-to-end in gibana and matches the aligned Kibana 9.3.3 screens."* Allowed a narrow back-fill of Tier 0, but only for what the V-milestone itself needs.
+- **V-milestone (Vertical).** Ships a user-visible slice aligned to Gibana 9.3.3. Acceptance criterion: *"this user journey works end-to-end in gibana and matches the aligned Gibana 9.3.3 screens."* Allowed a narrow back-fill of Tier 0, but only for what the V-milestone itself needs.
 
 **Discipline rule**: In a V-milestone, Tier 0 additions outside the narrow back-fill are forbidden. Agents must not "while I'm here, also improve the task manager" — that kind of change must wait for P₁ or be deferred.
 
-### 1.2 Kibana 9.3.3 capability tiers (the scope universe)
+### 1.2 Gibana 9.3.3 capability tiers (the scope universe)
 
-These nine tiers enumerate every Kibana 9.3.3 plugin directory that must reach parity. They are not shipping order; they are a *scope map*. The actual shipping order is defined in §1.3.
+These nine tiers enumerate every Gibana 9.3.3 plugin directory that must reach parity. They are not shipping order; they are a *scope map*. The actual shipping order is defined in §1.3.
 
 - **Tier 0 — Core Platform.** Saved Objects, Features/Privileges, Licensing, Task Manager, Encrypted Saved Objects, Event Log, Actions/Connectors framework, Rule Registry, Security (auth + roles + API keys), Spaces, Data plugin, Data Views, Unified Search, Unified Doc Viewer, Embeddable, Expressions, UI Actions, Content Management, Management framework, i18n, Telemetry/Usage Collection.
 - **Tier 1 — Core Analytics.** Discover, Dashboard, Visualize (classic — *explicit drop, see §7*), Lens, ES|QL editor + runtime, Saved Search, Controls, Charts / Chart Expressions, Maps.
@@ -108,10 +108,10 @@ v1.0         Alignment acceptance sprint (not a new milestone) ....... see §4.1
 Every milestone (both P- and V-) must satisfy these five conditions to be *startable*:
 
 1. **Child spec** exists at `docs/superpowers/specs/YYYY-MM-DD-<milestone-id>-<name>-design.md`, derived from this master spec via its own brainstorming cycle (§5.4).
-2. **Alignment reference** — explicit list of Kibana 9.3.3 plugin directories (to plugin-folder granularity) that the milestone aligns to. This list is the ground truth for the milestone's walkthrough scripts.
+2. **Alignment reference** — explicit list of Gibana 9.3.3 plugin directories (to plugin-folder granularity) that the milestone aligns to. This list is the ground truth for the milestone's walkthrough scripts.
 3. **Explicit-not-doing list** — every reasonable extension the agent might be tempted to do but must not. The list is *longer* than the positive list in most milestones. This is the primary anti-scope-creep device.
 4. **Platform capability contract** — which P₀/P₁ Tier 0 capabilities are pre-required, and (for V-milestones only) what narrow back-fill this milestone is authorized to add.
-5. **Alignment verification method** — walkthrough scripts (§5.2 Layer 3) with ported Kibana 9.3.3 steps. Automated tests alone are not sufficient to claim UX parity.
+5. **Alignment verification method** — walkthrough scripts (§5.2 Layer 3) with ported Gibana 9.3.3 steps. Automated tests alone are not sufficient to claim UX parity.
 
 ---
 
@@ -132,14 +132,14 @@ Each new package under `internal/` with explicit, narrow responsibility. The "us
 | New package | Responsibility | Used by |
 |---|---|---|
 | `internal/savedobj` (upgrade of existing) | Add **type migrations** (per-type `typeVersion` with linked upgrade chain), **references array** (cross-object references preserved in serialization), **bulk get/create/update/delete**, **search with filters** (type + namespace + `updatedAt` range), **optimistic concurrency via if_seq_no**. Preserve current `{space}:{type}:{id}` doc-ID format. | All V |
-| `internal/encryptedobj` | AES-GCM field-level encryption using a key derived from `security.encryptionKey` via a dedicated branch. Type-registration API declares which fields are encrypted. NOT implementing Kibana's multi-version ESO migration chain — we do not decrypt legacy versions. | V₃ |
+| `internal/encryptedobj` | AES-GCM field-level encryption using a key derived from `security.encryptionKey` via a dedicated branch. Type-registration API declares which fields are encrypted. NOT implementing Gibana's multi-version ESO migration chain — we do not decrypt legacy versions. | V₃ |
 | `internal/tasks` | Generic task manager. Existing `alerts.Scheduler` and `uptime.Scheduler` are deleted and rewritten as consumers. Supports: persistent task records in `.gibana-tasks`, worker pool, claim timeout, retry with backoff, cron-scheduled and one-shot tasks. Lifecycle remains owned by `Server.Start/Shutdown`. | V₃, V₅, all later |
 | `internal/eventlog` | Records rule executions, connector sends, failures to `.gibana-event-log-*` (daily rollover). Query API for Alerts UI history. | V₃ |
 | `internal/actions` | Connector framework: `Connector` interface, built-in reference implementations for **Webhook**, **Email (SMTP)**, **Slack**. Connector config stored as encrypted saved object. Execution dispatched via `tasks`. Results written to `eventlog`. **No HTTP endpoints exposed in P₀** — framework only, V₃ wires the HTTP surface. | V₃ |
 | `internal/features` | Capability/role model. Each application registers its UI capabilities (`discover.read`, `dashboard.write`, …). Session carries user's capability set. New middleware `features.RequireCapability` layered above `spaces.Middleware`. RBAC depth = **role → capability-set** mapping. **No object-level ACL in P₀** — object-level ACL is a P₁ scope item. |  All V |
 | `internal/unifiedsearch` | Shared query-construction layer for Discover + Dashboard + Alerts: KQL parser (MVP supports `field:value`, `AND/OR/NOT`, `range`, `exists`), absolute time-range resolution, data-view → index-pattern resolution, query DSL generation. Query logic currently mixed into `proxy` is moved here. | V₁, V₂, V₃ |
 | `internal/contentmgmt` | Tags, favorites, sharing metadata, reverse-reference queries ("what objects reference X"). Built on `savedobj` cross-type queries. | V₂, V₃ |
-| `internal/advsettings` | Global settings + per-space overrides, stored via `savedobj` (`config` type). Handler at `/api/kibana/settings`. | All V |
+| `internal/advsettings` | Global settings + per-space overrides, stored via `savedobj` (`config` type). Handler at `/api/gibana/settings`. | All V |
 
 **Refactorings (not additions)** done in P₀:
 
@@ -178,7 +178,7 @@ Each plugin's migration is a checklist item in the P₀ child spec.
 - ❌ Embeddable drilldowns, panel actions beyond default, `enhanced` variant.
 - ❌ Expression sub-expressions, async streaming, custom function registration.
 - ❌ Full-bundle i18n translation.
-- ❌ Kibana-style Features/Privileges object-level authorization (P₁).
+- ❌ Gibana-style Features/Privileges object-level authorization (P₁).
 - ❌ Reporting / screenshot / PDF infrastructure (V₁₅ long tail).
 - ❌ Workflows / Actions Enhanced / Maintenance Windows (V₃+).
 - ❌ Rewriting EUI components or custom visual theme. `@elastic/eui` stays as-is.
@@ -213,7 +213,7 @@ Each plugin's migration is a checklist item in the P₀ child spec.
 
 Per-milestone template used throughout §3 and §4:
 
-> **Aligns to** (Kibana plugin dirs) · **Tier 0 pre-required** (from P₀/P₁) · **Narrow back-fill allowed** (Tier 0 additions this milestone is authorized to make) · **External dependencies** · **Scope positive list** · **Scope negative list** (explicit drops) · **Acceptance gate**
+> **Aligns to** (Gibana plugin dirs) · **Tier 0 pre-required** (from P₀/P₁) · **Narrow back-fill allowed** (Tier 0 additions this milestone is authorized to make) · **External dependencies** · **Scope positive list** · **Scope negative list** (explicit drops) · **Acceptance gate**
 
 ### 3.1 v0.2 · V₁ — Discover + ES|QL
 
@@ -248,7 +248,7 @@ Per-milestone template used throughout §3 and §4:
 - ❌ Log pattern analysis (V₅).
 - ❌ ES|QL visualization beyond tabular results + histogram (V₁₀).
 
-**Acceptance gate**: a full Kibana-9.3.3-ported Discover walkthrough script passes, ES|QL sample queries all green, pre-existing KQL tests all green.
+**Acceptance gate**: a full Gibana-9.3.3-ported Discover walkthrough script passes, ES|QL sample queries all green, pre-existing KQL tests all green.
 
 ### 3.2 v0.3 · V₂ — Dashboard + Embeddable basics + Lens minimal
 
@@ -270,7 +270,7 @@ Per-milestone template used throughout §3 and §4:
 - Lens **minimal**: 4 chart types (**metric**, **bar**, **line**, **data table**), backed by the 4 P₀ aggregations. Field drag-to-slot (dimension/breakdown/metric), data view switching, basic color.
 - Presentation (slideshow mode): full-screen view-only, auto-refresh, URL deep link.
 - Dashboard → Lens → Discover "Inspect / Explore in Discover" deep links.
-- Dashboard import/export as NDJSON (format is gibana's own — Kibana interop **not** promised).
+- Dashboard import/export as NDJSON (format is gibana's own — Gibana interop **not** promised).
 
 **Scope negative list**:
 - ❌ All other Lens chart types (heatmap, treemap, pie, gauge, XY advanced, region map, tag cloud, …). V₁₀.
@@ -373,7 +373,7 @@ Coarser granularity than §3 — each entry locks order, alignment scope, extern
 
 ### 4.1 v0.7 · V₅ — Observability (Logs, Metrics, Uptime, SLOs)
 
-**Aligns to**: `x-pack/platform/plugins/shared/{logs_shared, logs_data_access, stack_alerts (observability rule types), dataset_quality, data_quality}`, existing gibana `logs` and `uptime` deepening, new metrics (aligned to Kibana `infra`), uptime/synthetics extensions, **SLO model** (aligned to `slo`).
+**Aligns to**: `x-pack/platform/plugins/shared/{logs_shared, logs_data_access, stack_alerts (observability rule types), dataset_quality, data_quality}`, existing gibana `logs` and `uptime` deepening, new metrics (aligned to Gibana `infra`), uptime/synthetics extensions, **SLO model** (aligned to `slo`).
 
 **Tier 0 pre-required**: P₁ alerting rule-type registration, P₁ `extdeps`, `tasks` priority queue.
 
@@ -535,7 +535,7 @@ Coarser granularity than §3 — each entry locks order, alignment scope, extern
 
 **Narrow back-fill allowed**: Canvas workpad saved object type + asset management (images, fonts, backgrounds).
 
-**External dependencies**: none (Canvas expression runtime is **self-built** — this is the largest cost within V₁₁, but externalizing it is more expensive than building it, because Canvas runtime in Kibana is an in-process component).
+**External dependencies**: none (Canvas expression runtime is **self-built** — this is the largest cost within V₁₁, but externalizing it is more expensive than building it, because Canvas runtime in Gibana is an in-process component).
 
 **Scope positive list**:
 - Workpad editor (pages, layout, freeform canvas).
@@ -572,7 +572,7 @@ Coarser granularity than §3 — each entry locks order, alignment scope, extern
 
 **Scope negative list**:
 - ❌ Self-hosted MVT tile service — permanent drop.
-- ❌ Routing/navigation — never existed in Kibana Maps.
+- ❌ Routing/navigation — never existed in Gibana Maps.
 
 ### 4.9 v0.15 · V₁₃ — Stack Monitoring
 
@@ -583,11 +583,11 @@ Coarser granularity than §3 — each entry locks order, alignment scope, extern
 **Narrow back-fill allowed**: `monitoring` data view bundle + rule types (CPU, memory, shard, license expiry, version mismatch).
 
 **External dependencies** (hard requirements):
-- **Stack self-monitoring collection is external.** User must already have elastic-agent / metricbeat collecting ES / Kibana / Logstash / Beats / Enterprise Search metrics to the monitoring indices. **gibana's own runtime metrics** (gibana CPU, request rate, alert tick latency) collection strategy — register as a metricbeat module OR expose Prometheus `/metrics` on gibana (§5.7 ships this on gibana from P₀) — final decision deferred to V₁₃ child spec.
+- **Stack self-monitoring collection is external.** User must already have elastic-agent / metricbeat collecting ES / Gibana / Logstash / Beats / Enterprise Search metrics to the monitoring indices. **gibana's own runtime metrics** (gibana CPU, request rate, alert tick latency) collection strategy — register as a metricbeat module OR expose Prometheus `/metrics` on gibana (§5.7 ships this on gibana from P₀) — final decision deferred to V₁₃ child spec.
 
 **Scope positive list**:
 - Cluster overview / nodes / indices / shards.
-- Kibana / gibana self-monitoring views (CPU, memory, requests, response time).
+- Gibana / gibana self-monitoring views (CPU, memory, requests, response time).
 - Logstash pipelines monitoring.
 - Beats / Agent monitoring.
 - Monitoring rule types (the few built-in alerts).
@@ -624,11 +624,11 @@ Four otherwise-independent subsystems are bundled because they all depend heavil
 
 ### 4.11 v0.17 · V₁₅ — Long tail + Reporting + remaining Stack Management
 
-**Aligns to** (every remaining Kibana plugin not yet claimed):
+**Aligns to** (every remaining Gibana plugin not yet claimed):
 - `x-pack/platform/plugins/shared/osquery`
 - `x-pack/platform/plugins/private/{index_lifecycle_management, snapshot_restore, transform, rollup, cross_cluster_replication, remote_clusters, upgrade_assistant, watcher, license_management, logstash, banners, custom_branding, drilldowns (enhanced), reporting, screenshotting, screenshot_mode}`
 - `src/platform/plugins/shared/share`, `telemetry`, `telemetry_collection_manager`, `telemetry_management_section`, `usage_collection`, `newsfeed`, `no_data_page`
-- `src/platform/plugins/private/{kibana_overview, kibana_usage_collection, links, image_embeddable, input_control_vis, vis_default_editor, vis_type_markdown, vis_types, intercepts, data_usage}`
+- `src/platform/plugins/private/{gibana_overview, gibana_usage_collection, links, image_embeddable, input_control_vis, vis_default_editor, vis_type_markdown, vis_types, intercepts, data_usage}`
 - `x-pack/platform/plugins/private/translations` (actual bundle delivery)
 - `x-pack/platform/plugins/shared/event_log` management UI
 - remaining `stack_connectors` types
@@ -653,13 +653,13 @@ Four otherwise-independent subsystems are bundled because they all depend heavil
 - Telemetry opt-in/out UI (collection destination depends on whether upstream Elastic or disabled).
 
 **Scope negative list**:
-- ❌ Any Kibana 9.3.3 plugin not named in V₁–V₁₅. **This list is a closed set**; anything discovered missing goes into the Known Gap tracker and triggers a §5.10 stop condition if it changes the spec boundary.
+- ❌ Any Gibana 9.3.3 plugin not named in V₁–V₁₅. **This list is a closed set**; anything discovered missing goes into the Known Gap tracker and triggers a §5.10 stop condition if it changes the spec boundary.
 
 ### 4.12 v1.0 — Alignment acceptance sprint
 
 Not a new milestone. After V₁₅ passes, a one-time acceptance pass:
 
-1. **Plugin alignment checklist.** Every Kibana 9.3.3 plugin directory (estimated ~170) checked off against a delivering gibana milestone. Any un-checked plugin is either an explicit drop (§7) or a Known Gap that blocks v1.0.
+1. **Plugin alignment checklist.** Every Gibana 9.3.3 plugin directory (estimated ~170) checked off against a delivering gibana milestone. Any un-checked plugin is either an explicit drop (§7) or a Known Gap that blocks v1.0.
 2. **Regression corpus pass.** Every walkthrough script from P₀ through V₁₅ (estimated 150+) runs green.
 3. **Known Gap reconciliation.** Written justification for every remaining gap — typically only the explicit drops (Visualize classic editor, Fleet Server self-hosted, detection-engine self-hosted, etc.).
 4. **v1.0 release.**
@@ -683,8 +683,8 @@ Because L3 mandates external components for heavy backends, "what gibana does no
 Every milestone must pass all four layers before merging. Missing any layer = not mergeable.
 
 1. **Unit / package layer.** Go and frontend unit tests. Coverage thresholds declared per milestone child spec (default ≥80% line coverage, 100% on critical paths). Runs via `make test`.
-2. **Integration layer.** Tests against a real Elasticsearch via docker-compose, pinned to the ES version that ships with Kibana 9.3.3.
-3. **Walkthrough layer.** Every milestone delivers at least one walkthrough script: markdown steps + expected screenshots + an automated version (gstack / playwright / equivalent). Script steps are **ported from the equivalent scenario in Kibana 9.3.3**, not invented locally. A passing walkthrough is the factual proof that the milestone is aligned.
+2. **Integration layer.** Tests against a real Elasticsearch via docker-compose, pinned to the ES version that ships with Gibana 9.3.3.
+3. **Walkthrough layer.** Every milestone delivers at least one walkthrough script: markdown steps + expected screenshots + an automated version (gstack / playwright / equivalent). Script steps are **ported from the equivalent scenario in Gibana 9.3.3**, not invented locally. A passing walkthrough is the factual proof that the milestone is aligned.
 4. **Regression layer.** Every walkthrough script from every previous milestone re-runs green. P₀ seeds ~7–10 scripts; V₁₅ will have 150+ in the corpus. CI runs this set.
 
 **Non-gate recommendation**: before each V-milestone merge, run an adversarial review (e.g. `codex challenge` or independent agent) against the "100% alignment" claim. Any discovered divergence → Known Gap list.
@@ -713,7 +713,7 @@ milestone N+1 may start
 
 ### 5.4 Docs and spec organization
 
-- **Master spec** (this document): `gibana/docs/superpowers/specs/2026-04-11-100pct-kibana-parity-roadmap-design.md`. Describes the entire roadmap. Scope is not edited post-approval; only errors are corrected via a formal revision (§5.10).
+- **Master spec** (this document): `gibana/docs/superpowers/specs/2026-04-11-100pct-gibana-parity-roadmap-design.md`. Describes the entire roadmap. Scope is not edited post-approval; only errors are corrected via a formal revision (§5.10).
 - **Milestone child spec**: written before each milestone begins at `gibana/docs/superpowers/specs/YYYY-MM-DD-<milestone-id>-<name>-design.md`. Goes through its own brainstorming → spec → plan cycle. Child spec opens with a reference to the master spec § and a short "deviations from master spec" block (normally empty).
 - **Implementation plan** (per milestone): `gibana/docs/superpowers/plans/YYYY-MM-DD-<milestone-id>-plan.md`. The final document agents read before executing.
 - **Walkthrough corpus**: `gibana/test/walkthroughs/<milestone-id>/*.md` (steps) + `*.ts` or `*.go` (automation).
@@ -722,7 +722,7 @@ milestone N+1 may start
 
 ### 5.5 Security / encryption / secrets
 
-- **Single master key.** gibana preserves its current design: `security.encryptionKey` drives `security.DeriveKeys` for session keys, and P₀'s `encryptedobj` derives a separate AES-GCM key for encrypted fields. Operators still configure exactly one secret (`KIBANA_SECURITY_ENCRYPTIONKEY`).
+- **Single master key.** gibana preserves its current design: `security.encryptionKey` drives `security.DeriveKeys` for session keys, and P₀'s `encryptedobj` derives a separate AES-GCM key for encrypted fields. Operators still configure exactly one secret (`GIBANA_SECURITY_ENCRYPTIONKEY`).
 - **Key rotation** spec goes into P₁ (prerequisites deferred).
 - **Connector secrets, Fleet enrollment tokens, ML inference API keys, LLM API keys** all store as encrypted saved objects. Plaintext is never persisted, never logged.
 - **CSRF.** `httpx.CSRFMiddleware` + `kbn-xsrf` header requirement preserved throughout. No "legacy header-optional" backdoor at any milestone.
@@ -735,7 +735,7 @@ milestone N+1 may start
 - **Locale count** is decided in P₁, among three candidates:
   - (a) `en` only — cheapest; UI permanently English.
   - (b) `en + zh` — default.
-  - (c) full Kibana locale set (`en/zh-CN/ja-JP/fr-FR/de-DE/...`) — strictest parity, most expensive.
+  - (c) full Gibana locale set (`en/zh-CN/ja-JP/fr-FR/de-DE/...`) — strictest parity, most expensive.
 - Master spec currently assumes **(b)** heading into P₁; revisable in the P₁ brainstorm.
 
 ### 5.7 gibana self-observability
@@ -749,9 +749,9 @@ gibana's own observability must be in place from P₀:
 
 ### 5.8 Versioning and releases
 
-- **gibana's own version numbers follow SemVer**: `v0.1.0` → `v0.2.0` → … → `v1.0.0`. gibana's version is NOT tied to Kibana's version — because L2 means we don't carry storage/API compatibility, there is no reason to match version numbers.
-- **Every milestone = one git tag + one GitHub release.** Release notes MUST include: new features, list of aligned Kibana plugins, Known Gap diff, external dependency changes, migration guide for gibana users of the prior version.
-- **Kibana baseline version is locked to 9.3.3.** Specifically a pinned upstream git commit (§6.1 A3). If upstream ships 10.x or new plugins during the roadmap, gibana does **not** chase them; that work becomes a v2.0 roadmap brainstormed separately.
+- **gibana's own version numbers follow SemVer**: `v0.1.0` → `v0.2.0` → … → `v1.0.0`. gibana's version is NOT tied to Gibana's version — because L2 means we don't carry storage/API compatibility, there is no reason to match version numbers.
+- **Every milestone = one git tag + one GitHub release.** Release notes MUST include: new features, list of aligned Gibana plugins, Known Gap diff, external dependency changes, migration guide for gibana users of the prior version.
+- **Gibana baseline version is locked to 9.3.3.** Specifically a pinned upstream git commit (§6.1 A3). If upstream ships 10.x or new plugins during the roadmap, gibana does **not** chase them; that work becomes a v2.0 roadmap brainstormed separately.
 
 ### 5.9 AI agent orchestration
 
@@ -770,7 +770,7 @@ Any of the following mandates a pause and a master-spec revision brainstorm:
 1. **A third platform milestone becomes necessary.** After P₁, some V-milestone needs Tier 0 capability outside its narrow back-fill. Means §1.4's two-P-only rule has failed — the P₀/P₁ scope judgement was wrong or §C split was wrong. Stop and redesign.
 2. **Known Gap grows monotonically across two consecutive milestones.** The alignment criterion is unrealistic. Stop and re-scope.
 3. **Any external dependency is proven infeasible.** E.g. no acceptable external detection engine exists, and self-building it would cost > remaining milestones combined. Decide: accept permanent gap, self-build, or formally drop that subsystem.
-4. **Kibana 10.x ships and incompatibly rewrites ≥ 5 plugins.** Roadmap baseline re-anchor or permanent 9.3.3 freeze.
+4. **Gibana 10.x ships and incompatibly rewrites ≥ 5 plugins.** Roadmap baseline re-anchor or permanent 9.3.3 freeze.
 5. **User adjusts any L1–L4 decision** — recorded as a formal revision, never a silent change.
 
 ---
@@ -783,11 +783,11 @@ If any of these fails, the entire roadmap is invalidated and must be re-brainsto
 
 | # | Assumption | Failure behavior |
 |---|---|---|
-| **A1** | `.kibana` index is gibana's sole persistence layer. No migration to Postgres / SQLite / etc. ever. | If a milestone discovers ES cannot hold some data (e.g. ML model checkpoints), that data routes to an extdep — no new persistence layer. |
-| **A2** | Elasticsearch 8.x (the version paired with Kibana 9.3.3, ~8.15+) is the bound backend. OpenSearch / older ES / protocol-compatible forks are explicitly unsupported. | Unsupported platforms go into §7 explicit drops. |
-| **A3** | Kibana 9.3.3 source tree, pinned to a specific upstream git commit, is the sole alignment reference. No chasing upstream patches, including hypothetical 9.3.4. | A bug that upstream later fixes is not reflexively fixed in gibana; revisit at v2.0. |
+| **A1** | `.gibana` index is gibana's sole persistence layer. No migration to Postgres / SQLite / etc. ever. | If a milestone discovers ES cannot hold some data (e.g. ML model checkpoints), that data routes to an extdep — no new persistence layer. |
+| **A2** | Elasticsearch 8.x (the version paired with Gibana 9.3.3, ~8.15+) is the bound backend. OpenSearch / older ES / protocol-compatible forks are explicitly unsupported. | Unsupported platforms go into §7 explicit drops. |
+| **A3** | Gibana 9.3.3 source tree, pinned to a specific upstream git commit, is the sole alignment reference. No chasing upstream patches, including hypothetical 9.3.4. | A bug that upstream later fixes is not reflexively fixed in gibana; revisit at v2.0. |
 | **A4** | `@elastic/eui` remains the frontend component library and keeps API compatibility across the roadmap duration. | EUI major version break → one-off P-milestone evaluation; may violate the "only two P-milestones" rule. |
-| **A5** | Apache 2.0 permits reading Kibana source for alignment, porting test fixtures, and replicating UI layouts and copy. X-pack (ELv2 + SSPL) is consulted only for user-visible behavior; gibana writes independent implementations, never ports x-pack code. | If a subsystem's behavior is too idiosyncratic to clean-room, escalate: legal review, or drop the subsystem. |
+| **A5** | Apache 2.0 permits reading Gibana source for alignment, porting test fixtures, and replicating UI layouts and copy. X-pack (ELv2 + SSPL) is consulted only for user-visible behavior; gibana writes independent implementations, never ports x-pack code. | If a subsystem's behavior is too idiosyncratic to clean-room, escalate: legal review, or drop the subsystem. |
 | **A6** | AI agents can sustain 12–24 months of roadmap-level work without accumulating invisible technical debt, provided §5.9 orchestration rules are enforced. | If debt accumulates (discovered via code review) a cleanup milestone is needed — but cleanup milestones violate the two-P-only rule, so this triggers §5.10 stop #1. |
 | **A7** | "UI 100% alignment" is adjudicated by the user (project owner). Agent judgements are advisory; final walkthrough sign-off is human. | Without the owner's review, the roadmap stalls. Owner's review bandwidth is the upper bound on roadmap pace. |
 
@@ -797,11 +797,11 @@ If any of these fails, the entire roadmap is invalidated and must be re-brainsto
 |---|---|---|---|
 | **R1** | **Lens scope mis-estimate.** The V₂-minimal-4-charts / V₁₀-everything-else split may fail at V₂ or V₁₀ because Lens's internal state machine is tightly coupled to its expression runtime. | P₁ expression deepening includes a Lens deep-dive sub-task. V₁₀ child spec drafting begins at V₂ completion, not at V₁₀ start. | V₂ child spec cannot concretely name the 4 charts' expression pipelines. |
 | **R2** | **No feasible external detection engine.** V₆ depends on an external detection engine existing. If none does, V₆ either self-builds (cost ≈ 2× V₆) or degrades to "alerts CRUD + Timeline only, no detection execution" — breaking 100% alignment. | **Pre-V₆ spike (mandatory).** Before V₆ starts, investigate ≥2 external paths (Elastic's own detection-engine service; a user-built ES + Watcher composition). If both fail, §5.10 stop #3 fires. | Spike finds neither path viable. |
-| **R3** | **EUI version drift.** Kibana 9.3.3 ships with a specific EUI major (~95+). If gibana's current EUI version differs, all frontend components may need updating. | First P₀ task: diff current gibana EUI vs. Kibana 9.3.3 EUI. Record diff in master spec. If majors differ, do the pin + migration as part of P₀, not later. | `frontend/package.json` diff reveals major-version mismatch. |
+| **R3** | **EUI version drift.** Gibana 9.3.3 ships with a specific EUI major (~95+). If gibana's current EUI version differs, all frontend components may need updating. | First P₀ task: diff current gibana EUI vs. Gibana 9.3.3 EUI. Record diff in master spec. If majors differ, do the pin + migration as part of P₀, not later. | `frontend/package.json` diff reveals major-version mismatch. |
 | **R4** | **Walkthrough maintenance cost explodes.** By V₁₅ the regression corpus has 150+ scripts and ES startup + Playwright init constant costs dominate CI time. | **Layered CI from P₀**: 5-minute core smoke per commit; full walkthrough nightly. Master spec commits to this split up front. | Per-commit CI exceeds 20 minutes. |
 | **R5** | **Known Gap list self-inflates.** Each milestone adds "we couldn't do X" items until v1.0's gap list is so long that "100% alignment" is meaningless. | Every child spec's gap additions require user sign-off. Master spec maintains incremental gap column. Any milestone adding ≥4 new gaps triggers §5.10 stop #2. | A single milestone adds ≥4 gaps. |
 | **R6** | **Spec drift from implementation.** Master spec and code silently diverge, especially under parallel agent work. | Every milestone review includes a "spec ↔ code consistency audit" agent producing a diff list; drift > 5 items → formal reconciliation before next milestone starts. | Audit agent finds ≥5 drifts. |
-| **R7** | **Roadmap duration exceeds Kibana 9.3.3 support window.** By mid-roadmap, Kibana 9.3.3 itself is EOL; gibana is aligning to an unmaintained target. | Accepted by A3. Product-positioning risk only: around V₈, publicly reposition gibana as "an ES-native client, not a Kibana replacement" to avoid user expectation drift. | Users start asking "when does gibana ship 9.4 features." |
+| **R7** | **Roadmap duration exceeds Gibana 9.3.3 support window.** By mid-roadmap, Gibana 9.3.3 itself is EOL; gibana is aligning to an unmaintained target. | Accepted by A3. Product-positioning risk only: around V₈, publicly reposition gibana as "an ES-native client, not a Gibana replacement" to avoid user expectation drift. | Users start asking "when does gibana ship 9.4 features." |
 | **R8** | **ES\|QL evolves faster than gibana.** ES\|QL is an actively developed ES query language; we lock to 9.3.3's ES\|QL snapshot. | Same as R7 (A3 lock). New functions are v2.0 scope. | — |
 | **R9** | **Test ES cluster resource cost.** Walkthrough runs need ES with sample data; by V₅+ the fixture set (APM, Security, ML) balloons. | Fixtures consolidated in `gibana/test/fixtures/`. Loader scripts are scripted and incremental. Test ES runs small (512MB heap). Smoke-only, no performance. | CI OOMs on ES. |
 | **R10** | **User changes an L1–L4 decision mid-roadmap.** E.g. decides mid-V₅ to drop to L2=B. Half of prior alignment work wastes. | Allowed, but must go through a formal master-spec revision brainstorm. Affected work is inventoried and marked retire/cold-store. No silent changes. | — |
@@ -812,7 +812,7 @@ If any of these fails, the entire roadmap is invalidated and must be re-brainsto
 
 These features are explicitly NOT in gibana's 100% alignment commitment. They are drops, not gaps — declared up front, in writing.
 
-- **Visualize classic editor** (legacy visualization editor replaced by Lens in Kibana itself). Upstream is actively deprecating it; gibana skips straight to Lens. Vis types historically exposed via the classic editor are delivered as Lens chart types in V₁₀.
+- **Visualize classic editor** (legacy visualization editor replaced by Lens in Gibana itself). Upstream is actively deprecating it; gibana skips straight to Lens. Vis types historically exposed via the classic editor are delivered as Lens chart types in V₁₀.
 - **Fleet Server** — self-hosted implementation. V₇ ships UI on top of an external Fleet Server.
 - **Security Solution detection engine** — self-hosted rule execution. V₆ ships UI on top of an external detection engine (pre-V₆ spike required, §6.2 R2).
 - **Endpoint agent binary / endpoint local control plane** — always external to gibana. V₆ only forwards response actions.
@@ -826,7 +826,7 @@ These features are explicitly NOT in gibana's 100% alignment commitment. They ar
 - **Continuous profiling collector** — always external.
 - **LLM runtime** — always external.
 - **CSPM / KSPM data collection** — always external.
-- **Kibana plugin manifest system + Kibana feature/privilege framework** — incompatible with L2; gibana has its own `internal/features`.
+- **Gibana plugin manifest system + Gibana feature/privilege framework** — incompatible with L2; gibana has its own `internal/features`.
 - **OpenSearch / older Elasticsearch / protocol-compatible forks** — unsupported platform.
 
 If any item here becomes feasible later (e.g. a suitable external service ceases to exist), it is re-brainstormed, not silently moved.

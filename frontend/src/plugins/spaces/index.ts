@@ -8,10 +8,10 @@ export const spacesPlugin: PluginDefinition = {
   title: 'Spaces',
   dependencies: [],
   routes: [
-    { path: '/app/management/kibana/spaces', component: SpacesPage },
+    { path: '/app/management/gibana/spaces', component: SpacesPage },
   ],
   navItems: [
-    { id: 'spaces', label: 'Spaces', path: '/app/management/kibana/spaces', group: 'management', icon: 'spacesApp', order: 40 },
+    { id: 'spaces', label: 'Spaces', path: '/app/management/gibana/spaces', group: 'management', icon: 'spacesApp', order: 40 },
   ],
   setup(_core) { return {}; },
   start(_core) { return {}; },

@@ -11,13 +11,13 @@ export const stackManagementPlugin: PluginDefinition = {
   title: 'Stack Management',
   dependencies: [],
   routes: [
-    { path: '/app/management/kibana/settings', component: AdvancedSettingsPage },
+    { path: '/app/management/gibana/settings', component: AdvancedSettingsPage },
     { path: '/app/management/security/users', component: UsersPage },
     { path: '/app/management/security/roles', component: RolesPage },
     { path: '/app/management/monitoring', component: MonitoringPage },
   ],
   navItems: [
-    { id: 'advanced_settings', label: 'Advanced Settings', path: '/app/management/kibana/settings', group: 'management', icon: 'gear', order: 50 },
+    { id: 'advanced_settings', label: 'Advanced Settings', path: '/app/management/gibana/settings', group: 'management', icon: 'gear', order: 50 },
     { id: 'users', label: 'Users', path: '/app/management/security/users', group: 'management', icon: 'user', order: 60 },
     { id: 'roles', label: 'Roles', path: '/app/management/security/roles', group: 'management', icon: 'users', order: 70 },
     { id: 'monitoring', label: 'Monitoring', path: '/app/management/monitoring', group: 'management', icon: 'monitoringApp', order: 80 },

@@ -22,14 +22,13 @@ func SetupStaticHandler(r chi.Router) {
 
 	fileServer := http.FileServer(http.FS(frontendFS))
 
-	r.Get("/*", func(w http.ResponseWriter, r *http.Request) {
-		// If the path starts with /api or /internal, it's not a static file
+	serve := func(w http.ResponseWriter, r *http.Request) {
+		// API routes that fell through to here are genuinely not found.
 		if strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/internal/") {
 			http.NotFound(w, r)
 			return
 		}
 
-		// Try to serve the file; if not found, serve index.html (SPA routing)
 		path := strings.TrimPrefix(r.URL.Path, "/")
 		if path == "" {
 			path = "index.html"
@@ -41,5 +40,18 @@ func SetupStaticHandler(r chi.Router) {
 		}
 
 		fileServer.ServeHTTP(w, r)
+	}
+
+	// Use NotFound as the SPA fallback so real API routes (mounted via
+	// protectedRouter) are matched first; only unmatched paths land here.
+	r.NotFound(serve)
+	// Also handle method-mismatch (e.g. HEAD on API routes) by serving the SPA
+	// only for non-API paths; API paths get 405.
+	r.MethodNotAllowed(func(w http.ResponseWriter, req *http.Request) {
+		if strings.HasPrefix(req.URL.Path, "/api/") || strings.HasPrefix(req.URL.Path, "/internal/") {
+			w.WriteHeader(http.StatusMethodNotAllowed)
+			return
+		}
+		serve(w, req)
 	})
 }

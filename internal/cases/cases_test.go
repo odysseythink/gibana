@@ -25,19 +25,19 @@ func setupMockES() (*savedobj.Store, func()) {
 		defer mu.Unlock()
 
 		switch {
-		case r.Method == http.MethodPut && r.URL.Path == "/.kibana":
+		case r.Method == http.MethodPut && r.URL.Path == "/.gibana":
 			w.WriteHeader(http.StatusOK)
 			w.Write([]byte(`{"acknowledged":true}`))
 
-		case r.Method == http.MethodPut && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodPut && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			var body map[string]interface{}
 			json.NewDecoder(r.Body).Decode(&body)
 			docs[id] = body
 			w.Write([]byte(`{"_id":"` + id + `","_seq_no":1,"_primary_term":1,"result":"created"}`))
 
-		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			doc, ok := docs[id]
 			if !ok {
 				w.WriteHeader(http.StatusNotFound)
@@ -53,12 +53,12 @@ func setupMockES() (*savedobj.Store, func()) {
 			}
 			json.NewEncoder(w).Encode(resp)
 
-		case r.Method == http.MethodDelete && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodDelete && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			delete(docs, id)
 			w.Write([]byte(`{"result":"deleted"}`))
 
-		case r.Method == http.MethodPost && r.URL.Path == "/.kibana/_search":
+		case r.Method == http.MethodPost && r.URL.Path == "/.gibana/_search":
 			// Parse request body to extract type filter
 			var body map[string]interface{}
 			json.NewDecoder(r.Body).Decode(&body)

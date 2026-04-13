@@ -48,7 +48,7 @@ func defaults() *Config {
 		},
 		Elasticsearch: ElasticsearchConfig{
 			Hosts:          []string{"http://localhost:9200"},
-			Username:       "kibana_system",
+			Username:       "gibana_system",
 			RequestTimeout: 30000,
 		},
 		Logging: LoggingConfig{
@@ -82,24 +82,24 @@ func Load(path string) (*Config, error) {
 }
 
 func applyEnvOverrides(cfg *Config) {
-	if v := os.Getenv("KIBANA_SERVER_PORT"); v != "" {
+	if v := os.Getenv("GIBANA_SERVER_PORT"); v != "" {
 		if port, err := strconv.Atoi(v); err == nil {
 			cfg.Server.Port = port
 		}
 	}
-	if v := os.Getenv("KIBANA_SERVER_HOST"); v != "" {
+	if v := os.Getenv("GIBANA_SERVER_HOST"); v != "" {
 		cfg.Server.Host = v
 	}
-	if v := os.Getenv("KIBANA_ELASTICSEARCH_HOSTS"); v != "" {
+	if v := os.Getenv("GIBANA_ELASTICSEARCH_HOSTS"); v != "" {
 		cfg.Elasticsearch.Hosts = strings.Split(v, ",")
 	}
-	if v := os.Getenv("KIBANA_ELASTICSEARCH_USERNAME"); v != "" {
+	if v := os.Getenv("GIBANA_ELASTICSEARCH_USERNAME"); v != "" {
 		cfg.Elasticsearch.Username = v
 	}
-	if v := os.Getenv("KIBANA_ELASTICSEARCH_PASSWORD"); v != "" {
+	if v := os.Getenv("GIBANA_ELASTICSEARCH_PASSWORD"); v != "" {
 		cfg.Elasticsearch.Password = v
 	}
-	if v := os.Getenv("KIBANA_SECURITY_ENCRYPTIONKEY"); v != "" {
+	if v := os.Getenv("GIBANA_SECURITY_ENCRYPTIONKEY"); v != "" {
 		cfg.Security.EncryptionKey = v
 	}
 }

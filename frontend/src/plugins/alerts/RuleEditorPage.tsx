@@ -218,7 +218,7 @@ export default function RuleEditorPage() {
         <EuiSpacer size="s" />
         <EuiCallOut color="primary" iconType="iInCircle" size="s">
           <p>
-            When the threshold is crossed, Kibana-Go posts the JSON body below to your webhook URL.
+            When the threshold is crossed, Gibana posts the JSON body below to your webhook URL.
             Template variables: <code>{'{{name}}'}</code>, <code>{'{{count}}'}</code>, <code>{'{{threshold}}'}</code>, <code>{'{{comparator}}'}</code>, <code>{'{{status}}'}</code>.
             Webhooks are throttled to at most one fire per 5 minutes per rule.
           </p>

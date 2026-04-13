@@ -28,7 +28,7 @@ func NewStore(esURL string, client *http.Client, esUser, esPass string) *Store {
 		client: client,
 		esUser: esUser,
 		esPass: esPass,
-		index:  ".kibana",
+		index:  ".gibana",
 	}
 }
 
@@ -40,7 +40,7 @@ func (s *Store) do(req *http.Request) (*http.Response, error) {
 	return s.client.Do(req)
 }
 
-// ensureReady creates the .kibana index with proper mappings on first use.
+// ensureReady creates the .gibana index with proper mappings on first use.
 // Idempotent: if the index already exists, the PUT returns an error which we ignore.
 func (s *Store) ensureReady() {
 	if s.indexReady {
@@ -86,7 +86,7 @@ func (s *Store) Create(namespace string, obj *SavedObject) (*SavedObject, error)
 	defer resp.Body.Close()
 
 	if resp.StatusCode == http.StatusNotFound {
-		// Auto-create .kibana index and retry
+		// Auto-create .gibana index and retry
 		s.ensureIndex()
 		return s.Create(namespace, obj)
 	}
@@ -311,7 +311,7 @@ func splitDocID(docID string) docIDParts {
 	}
 }
 
-// ensureIndex creates the .kibana index with explicit keyword mappings for
+// ensureIndex creates the .gibana index with explicit keyword mappings for
 // fields that saved object queries filter on. Elastigo (unlike full Elasticsearch)
 // does not auto-create `.keyword` multi-fields for text fields, so `term` filters
 // on `type` and `namespace` fail unless those fields are mapped as `keyword` up front.

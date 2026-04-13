@@ -14,14 +14,14 @@ func setupMockES() *httptest.Server {
 
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodPut && r.URL.Path == "/.kibana":
+		case r.Method == http.MethodPut && r.URL.Path == "/.gibana":
 			// Create index
 			w.WriteHeader(http.StatusOK)
 			json.NewEncoder(w).Encode(map[string]interface{}{"acknowledged": true})
 
-		case r.Method == http.MethodPut && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
+		case r.Method == http.MethodPut && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
 			// Index document
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			var body map[string]interface{}
 			json.NewDecoder(r.Body).Decode(&body)
 			store[id] = body
@@ -33,9 +33,9 @@ func setupMockES() *httptest.Server {
 				"result":        "created",
 			})
 
-		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
+		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
 			// Get document
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			doc, ok := store[id]
 			if !ok {
 				w.WriteHeader(http.StatusNotFound)
@@ -50,8 +50,8 @@ func setupMockES() *httptest.Server {
 				"_primary_term": 1,
 			})
 
-		case r.Method == http.MethodDelete && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodDelete && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			if _, ok := store[id]; !ok {
 				w.WriteHeader(http.StatusNotFound)
 				return

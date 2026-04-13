@@ -32,7 +32,7 @@ export default function DataViewEditor() {
   useEffect(() => {
     setBreadcrumbs([
       { text: 'Stack Management', href: '/app/management' },
-      { text: 'Data Views', href: '/app/management/kibana/dataViews' },
+      { text: 'Data Views', href: '/app/management/gibana/dataViews' },
       { text: isEditing ? 'Edit' : 'Create' },
     ]);
   }, [setBreadcrumbs, isEditing]);
@@ -55,7 +55,7 @@ export default function DataViewEditor() {
     mutationFn: (dv: DataView) => (isEditing ? updateDataView(id!, dv) : createDataView(dv)),
     onSuccess: () => {
       toasts.addSuccess(isEditing ? 'Data view updated' : 'Data view created');
-      navigate('/app/management/kibana/dataViews');
+      navigate('/app/management/gibana/dataViews');
     },
     onError: (err: Error) => {
       toasts.addError(err, { title: 'Failed to save data view' });
@@ -89,7 +89,7 @@ export default function DataViewEditor() {
         <EuiSpacer />
         <EuiFlexGroup justifyContent="flexEnd">
           <EuiFlexItem grow={false}>
-            <EuiButtonEmpty onClick={() => navigate('/app/management/kibana/dataViews')}>
+            <EuiButtonEmpty onClick={() => navigate('/app/management/gibana/dataViews')}>
               Cancel
             </EuiButtonEmpty>
           </EuiFlexItem>

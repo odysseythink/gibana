@@ -9,13 +9,13 @@ export const savedObjectsTaggingPlugin: PluginDefinition = {
   title: 'Tags',
   dependencies: [],
   routes: [
-    { path: '/app/management/kibana/tags', component: TagsPage },
+    { path: '/app/management/gibana/tags', component: TagsPage },
   ],
   navItems: [
     {
       id: 'saved_objects_tags',
       label: 'Tags',
-      path: '/app/management/kibana/tags',
+      path: '/app/management/gibana/tags',
       group: 'management',
       icon: 'tag',
       order: 47,

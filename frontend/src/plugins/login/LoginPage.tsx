@@ -60,11 +60,11 @@ export default function LoginPage() {
         <EuiPanel style={{ maxWidth: 400, margin: '0 auto', padding: 32 }}>
           <EuiFlexGroup justifyContent="center" gutterSize="s" alignItems="center">
             <EuiFlexItem grow={false}>
-              <EuiIcon type="logoKibana" size="xl" />
+              <EuiIcon type="logoGibana" size="xl" />
             </EuiFlexItem>
             <EuiFlexItem grow={false}>
               <EuiText>
-                <h2>Kibana</h2>
+                <h2>Gibana</h2>
               </EuiText>
             </EuiFlexItem>
           </EuiFlexGroup>

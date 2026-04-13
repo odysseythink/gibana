@@ -40,7 +40,7 @@ func New(cfg *config.Config, devMode bool) *Server {
 }
 
 func (s *Server) Start() error {
-	slog.Info("Kibana-Go starting", "addr", s.httpServer.Addr)
+	slog.Info("Gibana starting", "addr", s.httpServer.Addr)
 	if err := s.registry.Start(pluginpkg.StartContext{}); err != nil {
 		return fmt.Errorf("plugin start failed: %w", err)
 	}
@@ -48,7 +48,7 @@ func (s *Server) Start() error {
 }
 
 func (s *Server) Shutdown(ctx context.Context) error {
-	slog.Info("Kibana-Go shutting down")
+	slog.Info("Gibana shutting down")
 	s.registry.Stop(ctx)
 	return s.httpServer.Shutdown(ctx)
 }

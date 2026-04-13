@@ -22,7 +22,7 @@ type SessionManager struct {
 }
 
 // DeriveKeys derives a 32-byte hash key and 32-byte block key from a master secret.
-// This lets users configure a single encryptionKey in kibana.yml and avoids length-mismatch crashes.
+// This lets users configure a single encryptionKey in gibana.yml and avoids length-mismatch crashes.
 func DeriveKeys(masterSecret string) (hashKey, blockKey string) {
 	h1 := sha256.Sum256([]byte("gibana-hash|" + masterSecret))
 	h2 := sha256.Sum256([]byte("gibana-block|" + masterSecret))

@@ -4,7 +4,7 @@ import type { PluginDefinition } from '../../core/plugin-types';
 
 const ClusterOverviewPage = lazy(() => import('./cluster_overview'));
 const ElasticsearchNodesPage = lazy(() => import('./elasticsearch_nodes'));
-const KibanaInstancesPage = lazy(() => import('./kibana_instances'));
+const GibanaInstancesPage = lazy(() => import('./gibana_instances'));
 const LogstashNodesPage = lazy(() => import('./logstash_nodes'));
 
 export const monitoringFullPlugin: PluginDefinition = {
@@ -14,7 +14,7 @@ export const monitoringFullPlugin: PluginDefinition = {
   routes: [
     { path: '/app/monitoring', component: ClusterOverviewPage },
     { path: '/app/monitoring/elasticsearch', component: ElasticsearchNodesPage },
-    { path: '/app/monitoring/kibana', component: KibanaInstancesPage },
+    { path: '/app/monitoring/gibana', component: GibanaInstancesPage },
     { path: '/app/monitoring/logstash', component: LogstashNodesPage },
   ],
   navItems: [

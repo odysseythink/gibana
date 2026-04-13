@@ -8,7 +8,7 @@ import (
 	"net/http"
 )
 
-// Service queries Elasticsearch cluster/node/kibana/logstash stats.
+// Service queries Elasticsearch cluster/node/gibana/logstash stats.
 type Service struct {
 	esURL  string
 	client *http.Client
@@ -108,12 +108,12 @@ func (s *Service) ListESNodes() ([]map[string]interface{}, error) {
 	return list, nil
 }
 
-// ListKibanaInstances returns a placeholder Kibana instance list.
-func (s *Service) ListKibanaInstances() ([]map[string]interface{}, error) {
+// ListGibanaInstances returns a placeholder Gibana instance list.
+func (s *Service) ListGibanaInstances() ([]map[string]interface{}, error) {
 	return []map[string]interface{}{
 		{
-			"id":      "kibana-1",
-			"name":    "kibana-1",
+			"id":      "gibana-1",
+			"name":    "gibana-1",
 			"status":  "green",
 			"version": "9.3.3",
 		},

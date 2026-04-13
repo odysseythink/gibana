@@ -9,13 +9,13 @@ export const telemetryPlugin: PluginDefinition = {
   title: 'Usage Collection',
   dependencies: [],
   routes: [
-    { path: '/app/management/kibana/telemetry', component: TelemetrySettingsPage },
+    { path: '/app/management/gibana/telemetry', component: TelemetrySettingsPage },
   ],
   navItems: [
     {
       id: 'telemetry',
       label: 'Usage Collection',
-      path: '/app/management/kibana/telemetry',
+      path: '/app/management/gibana/telemetry',
       group: 'management',
       icon: 'visMetric',
       order: 49,

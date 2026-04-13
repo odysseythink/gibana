@@ -6,7 +6,7 @@ import (
 	"sync"
 )
 
-// Feature describes a Kibana-style feature that can be registered in the registry.
+// Feature describes a Gibana-style feature that can be registered in the registry.
 type Feature struct {
 	ID         string   `json:"id"`
 	Name       string   `json:"name"`

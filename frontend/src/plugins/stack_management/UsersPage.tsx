@@ -99,7 +99,7 @@ export default function UsersPage() {
         <EuiEmptyPrompt
           iconType="user"
           title={<h2>No users yet</h2>}
-          body={<p>Create a user to grant access to Kibana.</p>}
+          body={<p>Create a user to grant access to Gibana.</p>}
           actions={<EuiButton fill onClick={() => setCreating(true)}>Create user</EuiButton>}
         />
       ) : (

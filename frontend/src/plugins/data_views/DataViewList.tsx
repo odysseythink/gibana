@@ -71,12 +71,12 @@ export default function DataViewList() {
           title={<h2>Create your first data view</h2>}
           body={
             <p>
-              Data views tell Kibana which Elastigo indices to explore. You need at least one to get
+              Data views tell Gibana which Elastigo indices to explore. You need at least one to get
               started with Discover.
             </p>
           }
           actions={
-            <EuiButton fill onClick={() => navigate('/app/management/kibana/dataViews/create')}>
+            <EuiButton fill onClick={() => navigate('/app/management/gibana/dataViews/create')}>
               Create data view
             </EuiButton>
           }
@@ -90,7 +90,7 @@ export default function DataViewList() {
       field: 'title',
       name: 'Name',
       render: (title: string, item: DataView) => (
-        <a onClick={() => navigate(`/app/management/kibana/dataViews/${item.id}`)}>
+        <a onClick={() => navigate(`/app/management/gibana/dataViews/${item.id}`)}>
           <EuiIcon type="indexPatternApp" /> {item.name || title}
         </a>
       ),
@@ -120,7 +120,7 @@ export default function DataViewList() {
           </EuiTitle>
         </EuiFlexItem>
         <EuiFlexItem grow={false}>
-          <EuiButton fill onClick={() => navigate('/app/management/kibana/dataViews/create')}>
+          <EuiButton fill onClick={() => navigate('/app/management/gibana/dataViews/create')}>
             Create data view
           </EuiButton>
         </EuiFlexItem>

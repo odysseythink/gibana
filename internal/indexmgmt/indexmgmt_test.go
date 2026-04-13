@@ -12,7 +12,7 @@ func setupMockES() *httptest.Server {
 	indices := map[string]map[string]interface{}{
 		"test-a":  {"settings": map[string]interface{}{"index": map[string]interface{}{"number_of_shards": "1"}}},
 		"test-b":  {"settings": map[string]interface{}{"index": map[string]interface{}{"number_of_shards": "1"}}},
-		".kibana": {"settings": map[string]interface{}{"index": map[string]interface{}{"number_of_shards": "1"}}},
+		".gibana": {"settings": map[string]interface{}{"index": map[string]interface{}{"number_of_shards": "1"}}},
 	}
 	templates := map[string]map[string]interface{}{}
 
@@ -96,7 +96,7 @@ func TestListIndicesHidesSystemIndices(t *testing.T) {
 	}
 	for _, idx := range indices {
 		if strings.HasPrefix(idx.Name, ".") {
-			t.Errorf("expected .kibana to be hidden, got: %s", idx.Name)
+			t.Errorf("expected .gibana to be hidden, got: %s", idx.Name)
 		}
 	}
 	if len(indices) != 2 {

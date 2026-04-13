@@ -153,7 +153,7 @@ export default function DiscoverPage() {
           title={<h2>No data views yet</h2>}
           body={<p>Create a data view to start exploring your data in Discover.</p>}
           actions={
-            <EuiButton fill onClick={() => navigate('/app/management/kibana/dataViews/create')}>
+            <EuiButton fill onClick={() => navigate('/app/management/gibana/dataViews/create')}>
               Create data view
             </EuiButton>
           }

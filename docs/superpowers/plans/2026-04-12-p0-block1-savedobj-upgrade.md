@@ -10,13 +10,13 @@
 
 **Scope boundary:** This plan implements **only Block 1 of P₀**. It does NOT touch `internal/alerts`, `internal/uptime`, `internal/proxy`, the security package, handlers beyond `savedobj/handlers.go`, or any frontend code. Those belong to other P₀ blocks, each with its own plan. This plan ends when all savedobj tests (including the new ones) are green and the existing `make test` passes on the full `./...` target without regression.
 
-**Reference spec:** `gibana/docs/superpowers/specs/2026-04-11-100pct-kibana-parity-roadmap-design.md` §2.2 row 1 (savedobj upgrade).
+**Reference spec:** `gibana/docs/superpowers/specs/2026-04-11-100pct-gibana-parity-roadmap-design.md` §2.2 row 1 (savedobj upgrade).
 
 ---
 
 ## File Structure
 
-All paths relative to repository root (`/Users/ranwei/workspace/go_work/kibana_rewrite/gibana`).
+All paths relative to repository root (`/Users/ranwei/workspace/go_work/gibana_rewrite/gibana`).
 
 ### Modified files
 
@@ -66,7 +66,7 @@ package savedobj
 import "time"
 
 // SavedObject is the in-memory representation of a persisted object in the
-// .kibana index. TypeVersion is the migration version of the record AS STORED;
+// .gibana index. TypeVersion is the migration version of the record AS STORED;
 // readers call the migration registry to bring it up to the latest declared
 // version for its type before returning it to callers.
 type SavedObject struct {
@@ -161,13 +161,13 @@ type ImportError struct {
 
 - [ ] **Step 2: Run `go build ./internal/savedobj/...` to verify compilation**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go build ./internal/savedobj/...`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go build ./internal/savedobj/...`
 Expected: `store.go` now fails to compile because existing code still references old `FindOptions` shape. That's fine — Task 3 fixes it. At this point only `types.go` needs to compile standalone; it should succeed as a package-level compile check because Go compiles all files together. **This step is expected to FAIL** — record the specific compile errors and carry them to Task 3.
 
 - [ ] **Step 3: Commit (allow-broken-build commit)**
 
 ```bash
-cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana
+cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana
 git add internal/savedobj/types.go
 git commit -m "savedobj: extend types with TypeVersion, bulk, and new FindOptions envelope
 
@@ -213,7 +213,7 @@ var (
 
 - [ ] **Step 2: Verify it compiles**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go build ./internal/savedobj/errors.go`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go build ./internal/savedobj/errors.go`
 Expected: success (this file has no interdependencies yet).
 
 - [ ] **Step 3: Commit**
@@ -267,12 +267,12 @@ Leave the rest of the method unchanged for now. (Task 8 will add UpdatedAt range
 
 - [ ] **Step 2: Run `go build ./...`**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go build ./...`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go build ./...`
 Expected: success. If any caller outside `internal/savedobj` broke because of the `TypeVersion` field addition, fix the caller only enough to compile (zero-value is acceptable because `TypeVersion` defaults to 0).
 
 - [ ] **Step 3: Run existing tests**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/...`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/...`
 Expected: all existing tests pass. If they fail because `terms` (plural) is sent instead of `term` when Types has 1 element, patch the mock ES in `store_test.go` `setupMockES` to accept both query shapes (Task 8 fully rewrites this).
 
 - [ ] **Step 4: Commit**
@@ -323,7 +323,7 @@ func TestRegistryApplyOnUnregisteredTypePassthrough(t *testing.T) {
 
 - [ ] **Step 2: Run the test to see it fail with "undefined: NewRegistry"**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestRegistryApplyOnUnregisteredTypePassthrough -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestRegistryApplyOnUnregisteredTypePassthrough -v`
 Expected: compile error `undefined: NewRegistry`.
 
 - [ ] **Step 3: Create `migrations.go` with minimal registry**
@@ -390,7 +390,7 @@ func (r *Registry) Apply(obj *SavedObject) error {
 
 - [ ] **Step 4: Run the test to see it pass**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestRegistryApplyOnUnregisteredTypePassthrough -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestRegistryApplyOnUnregisteredTypePassthrough -v`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
@@ -446,7 +446,7 @@ func TestRegistryApplySingleStepMigration(t *testing.T) {
 
 - [ ] **Step 2: Run — expect PASS (implementation already exists)**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestRegistryApplySingleStepMigration -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestRegistryApplySingleStepMigration -v`
 Expected: PASS.
 
 - [ ] **Step 3: Commit**
@@ -549,7 +549,7 @@ func TestRegistryApplyMigrationErrorPropagates(t *testing.T) {
 
 - [ ] **Step 2: Run**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestRegistryApply -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestRegistryApply -v`
 Expected: all 4 tests PASS.
 
 - [ ] **Step 3: Commit**
@@ -611,7 +611,7 @@ func TestStoreGetAppliesMigrations(t *testing.T) {
 
 - [ ] **Step 2: Run, expect failure (NewStoreWithRegistry undefined)**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestStoreGetAppliesMigrations -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestStoreGetAppliesMigrations -v`
 Expected: compile error `undefined: NewStoreWithRegistry`.
 
 - [ ] **Step 3: Add a `registry` field + constructor variant to `store.go`**
@@ -648,7 +648,7 @@ func NewStoreWithRegistry(esURL string, client *http.Client, esUser, esPass stri
 		client:   client,
 		esUser:   esUser,
 		esPass:   esPass,
-		index:    ".kibana",
+		index:    ".gibana",
 		registry: reg,
 	}
 }
@@ -695,16 +695,16 @@ Locate `Store.Get`. After the `obj := &SavedObject{…}` initialization + attrib
 
 - [ ] **Step 6: Extend mock ES in `setupMockES` to preserve `type_version` in the PUT body round-trip**
 
-This is already handled: the mock's `PUT /.kibana/_doc/<id>` decodes the body map and stores it verbatim, and `GET` returns it verbatim. Verify by re-reading `setupMockES` in `store_test.go`. No change required.
+This is already handled: the mock's `PUT /.gibana/_doc/<id>` decodes the body map and stores it verbatim, and `GET` returns it verbatim. Verify by re-reading `setupMockES` in `store_test.go`. No change required.
 
 - [ ] **Step 7: Run the Task 7 test, expect PASS**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestStoreGetAppliesMigrations -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestStoreGetAppliesMigrations -v`
 Expected: PASS.
 
 - [ ] **Step 8: Run all savedobj tests, expect all green**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/... -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/... -v`
 Expected: PASS (including existing tests — they use `NewStore` which wires an empty registry).
 
 - [ ] **Step 9: Commit**
@@ -760,7 +760,7 @@ func TestFindByUpdatedAtRange(t *testing.T) {
 
 - [ ] **Step 2: Run, expect PASS or compile error**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestFindByUpdatedAtRange -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestFindByUpdatedAtRange -v`
 Expected: the test will likely PASS because the mock ES doesn't validate the query body. We need to capture the query body to assert the filter was produced. Skip ahead: update the mock ES in Step 3.
 
 - [ ] **Step 3: Extend `setupMockES` to capture the last search body**
@@ -779,12 +779,12 @@ func setupMockES() *mockES {
 
 	mock.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodPut && r.URL.Path == "/.kibana":
+		case r.Method == http.MethodPut && r.URL.Path == "/.gibana":
 			w.WriteHeader(http.StatusOK)
 			json.NewEncoder(w).Encode(map[string]interface{}{"acknowledged": true})
 
-		case r.Method == http.MethodPut && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodPut && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			var body map[string]interface{}
 			json.NewDecoder(r.Body).Decode(&body)
 			store[id] = body
@@ -796,8 +796,8 @@ func setupMockES() *mockES {
 				"result":        "created",
 			})
 
-		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			doc, ok := store[id]
 			if !ok {
 				w.WriteHeader(http.StatusNotFound)
@@ -812,8 +812,8 @@ func setupMockES() *mockES {
 				"_primary_term": 1,
 			})
 
-		case r.Method == http.MethodDelete && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodDelete && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			if _, ok := store[id]; !ok {
 				w.WriteHeader(http.StatusNotFound)
 				return
@@ -821,7 +821,7 @@ func setupMockES() *mockES {
 			delete(store, id)
 			json.NewEncoder(w).Encode(map[string]interface{}{"result": "deleted"})
 
-		case r.Method == http.MethodPost && r.URL.Path == "/.kibana/_search":
+		case r.Method == http.MethodPost && r.URL.Path == "/.gibana/_search":
 			var body map[string]interface{}
 			json.NewDecoder(r.Body).Decode(&body)
 			mock.lastSearchBody = body
@@ -903,7 +903,7 @@ func TestFindByUpdatedAtRange(t *testing.T) {
 
 - [ ] **Step 5: Run — expect FAIL (range filter not yet emitted)**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestFindByUpdatedAtRange -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestFindByUpdatedAtRange -v`
 Expected: FAIL — no range filter produced.
 
 - [ ] **Step 6: Extend `Find` to emit UpdatedAt range + MinTypeVersion + populate References**
@@ -1000,10 +1000,10 @@ Also, in the result loop at the end of `Find`, replace the minimal `obj := Saved
 
 - [ ] **Step 7: Run the Task 8 tests**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestFindByUpdatedAtRange -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestFindByUpdatedAtRange -v`
 Expected: PASS.
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/... -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/... -v`
 Expected: all previously-passing tests still green (the `Find` result loop change is additive).
 
 - [ ] **Step 8: Add a MinTypeVersion filter test**
@@ -1041,7 +1041,7 @@ func TestFindByMinTypeVersion(t *testing.T) {
 }
 ```
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestFindByMinTypeVersion -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestFindByMinTypeVersion -v`
 Expected: PASS.
 
 - [ ] **Step 9: Commit**
@@ -1104,7 +1104,7 @@ Note: also add `"errors"` to the `import` block at the top of the file if it is 
 
 - [ ] **Step 2: Run, expect failure**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestUpdateConflictOnStaleVersion -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestUpdateConflictOnStaleVersion -v`
 Expected: FAIL — currently `Update` does not send `if_seq_no` and the mock does not track revisions.
 
 - [ ] **Step 3: Extend the mock ES to honor `if_seq_no` / `if_primary_term`**
@@ -1112,8 +1112,8 @@ Expected: FAIL — currently `Update` does not send `if_seq_no` and the mock doe
 In `store_test.go`, replace the PUT handler block in `setupMockES` with:
 
 ```go
-		case r.Method == http.MethodPut && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodPut && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			q := r.URL.Query()
 			ifSeqNoStr := q.Get("if_seq_no")
 			ifPrimaryTermStr := q.Get("if_primary_term")
@@ -1165,8 +1165,8 @@ Add `"strconv"` to the `store_test.go` imports if it is not already imported.
 Also update the GET handler to return the tracked `_seq_no`/`_primary_term`:
 
 ```go
-		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/.kibana/_doc/"):
-			id := strings.TrimPrefix(r.URL.Path, "/.kibana/_doc/")
+		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/.gibana/_doc/"):
+			id := strings.TrimPrefix(r.URL.Path, "/.gibana/_doc/")
 			doc, ok := store[id]
 			if !ok {
 				w.WriteHeader(http.StatusNotFound)
@@ -1279,10 +1279,10 @@ Add `"strconv"` to `store.go` imports if it is not already imported.
 
 - [ ] **Step 5: Run**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestUpdateConflictOnStaleVersion -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestUpdateConflictOnStaleVersion -v`
 Expected: PASS.
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/... -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/... -v`
 Expected: all green. If any earlier test fails because mock seq_no is now dynamic and the test was asserting a fixed value, update that test to read the actual `created.Version` instead of hard-coding.
 
 - [ ] **Step 6: Commit**
@@ -1338,7 +1338,7 @@ func TestBulkCreate(t *testing.T) {
 
 - [ ] **Step 2: Run, expect compile error**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestBulkCreate -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestBulkCreate -v`
 Expected: `undefined: Store.BulkCreate`.
 
 - [ ] **Step 3: Extend mock ES to handle `/_bulk`**
@@ -1346,7 +1346,7 @@ Expected: `undefined: Store.BulkCreate`.
 In `store_test.go` `setupMockES`, add a new case branch before `default`:
 
 ```go
-		case r.Method == http.MethodPost && r.URL.Path == "/.kibana/_bulk":
+		case r.Method == http.MethodPost && r.URL.Path == "/.gibana/_bulk":
 			// ES bulk API: alternating action/source lines in NDJSON.
 			raw, _ := io.ReadAll(r.Body)
 			lines := strings.Split(strings.TrimSpace(string(raw)), "\n")
@@ -1481,7 +1481,7 @@ func (s *Store) BulkCreate(namespace string, ops []BulkOperation) (*BulkResult, 
 
 - [ ] **Step 5: Run**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestBulkCreate -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestBulkCreate -v`
 Expected: PASS.
 
 - [ ] **Step 6: Commit**
@@ -1571,7 +1571,7 @@ func TestBulkDelete(t *testing.T) {
 
 - [ ] **Step 2: Run, expect compile error**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run "TestBulkUpdate|TestBulkDelete" -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run "TestBulkUpdate|TestBulkDelete" -v`
 Expected: `undefined: Store.BulkUpdate` / `undefined: Store.BulkDelete`.
 
 - [ ] **Step 3: Implement both methods**
@@ -1692,7 +1692,7 @@ Refactor `BulkCreate` to reuse `postBulk`:
 
 - [ ] **Step 4: Run**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run "TestBulk" -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run "TestBulk" -v`
 Expected: all three (`TestBulkCreate`, `TestBulkUpdate`, `TestBulkDelete`) PASS.
 
 - [ ] **Step 5: Commit**
@@ -1751,7 +1751,7 @@ func TestBulkGet(t *testing.T) {
 
 - [ ] **Step 2: Run, expect failure**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestBulkGet -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestBulkGet -v`
 Expected: `undefined: Store.BulkGet`.
 
 - [ ] **Step 3: Extend mock ES to handle `/_mget`**
@@ -1759,7 +1759,7 @@ Expected: `undefined: Store.BulkGet`.
 In `store_test.go` `setupMockES`, add:
 
 ```go
-		case r.Method == http.MethodPost && r.URL.Path == "/.kibana/_mget":
+		case r.Method == http.MethodPost && r.URL.Path == "/.gibana/_mget":
 			var body struct {
 				Docs []struct {
 					ID string `json:"_id"`
@@ -1881,7 +1881,7 @@ func (s *Store) BulkGet(namespace string, items []BulkGetItem) ([]*SavedObject, 
 
 - [ ] **Step 5: Run**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestBulkGet -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestBulkGet -v`
 Expected: PASS.
 
 - [ ] **Step 6: Commit**
@@ -1983,7 +1983,7 @@ func TestDetectReferenceCycleNone(t *testing.T) {
 
 - [ ] **Step 2: Run, expect compile error**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run "TestExtract|TestFindReferencedBy|TestDetectReferenceCycle" -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run "TestExtract|TestFindReferencedBy|TestDetectReferenceCycle" -v`
 Expected: `undefined: ExtractReferences / FindReferencedBy / DetectReferenceCycle`.
 
 - [ ] **Step 3: Implement `references.go`**
@@ -2084,7 +2084,7 @@ func DetectReferenceCycle(graph map[string][]string) []string {
 
 - [ ] **Step 4: Run**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run "TestExtract|TestFindReferencedBy|TestDetectReferenceCycle" -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run "TestExtract|TestFindReferencedBy|TestDetectReferenceCycle" -v`
 Expected: all four tests PASS.
 
 - [ ] **Step 5: Commit**
@@ -2150,7 +2150,7 @@ Add imports to `store_test.go` if not already present: `"bytes"`, `"context"`, `
 
 - [ ] **Step 2: Run, expect failure**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestHandleUpdateReturns409OnConflict -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestHandleUpdateReturns409OnConflict -v`
 Expected: FAIL (currently returns 500).
 
 - [ ] **Step 3: Update `HandleUpdate` to map `ErrConflict` → 409**
@@ -2193,7 +2193,7 @@ Add `"errors"` to `handlers.go` imports.
 
 - [ ] **Step 4: Run**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestHandleUpdateReturns409OnConflict -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestHandleUpdateReturns409OnConflict -v`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
@@ -2266,7 +2266,7 @@ func TestHandleFindParsesNewParams(t *testing.T) {
 
 - [ ] **Step 2: Run, expect failure**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestHandleFindParsesNewParams -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestHandleFindParsesNewParams -v`
 Expected: FAIL (currently HandleFind only reads `type`/`search`/`page`/`per_page`).
 
 - [ ] **Step 3: Replace `HandleFind`**
@@ -2330,7 +2330,7 @@ Add `"time"` to `handlers.go` imports if not present.
 
 - [ ] **Step 4: Run**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/ -run TestHandleFindParsesNewParams -v`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/ -run TestHandleFindParsesNewParams -v`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
@@ -2347,22 +2347,22 @@ git commit -m "savedobj: HandleFind accepts types[], updated_at_from/to, min_typ
 
 - [ ] **Step 1: Run the full savedobj package tests**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./internal/savedobj/... -v -cover`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./internal/savedobj/... -v -cover`
 Expected: all tests PASS. Coverage ≥ 80 % (master spec §5.2 Layer 1 default threshold). If coverage is below 80 %, identify the uncovered branches via `go test -coverprofile=/tmp/cov.out ./internal/savedobj/... && go tool cover -func=/tmp/cov.out` and add targeted tests. Do not merge this block until coverage is ≥ 80 %.
 
 - [ ] **Step 2: Run the entire project test suite to check no unrelated package broke**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go test ./...`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go test ./...`
 Expected: all PASS. If something under `internal/alerts` or `internal/uptime` fails because it consumed a now-changed savedobj surface, investigate: the change should be additive only. Fix the minimal consumer breakage; if the fix touches scheduler logic, STOP and defer to Block 2 — this plan is scoped to savedobj only.
 
 - [ ] **Step 3: Run the frontend test suite too, for completeness**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && cd frontend && npm test -- --run`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && cd frontend && npm test -- --run`
 Expected: no frontend test should be affected by Block 1. Confirm PASS.
 
 - [ ] **Step 4: Run `go vet` and any configured linter**
 
-Run: `cd /Users/ranwei/workspace/go_work/kibana_rewrite/gibana && go vet ./internal/savedobj/...`
+Run: `cd /Users/ranwei/workspace/go_work/gibana_rewrite/gibana && go vet ./internal/savedobj/...`
 Expected: no warnings.
 
 - [ ] **Step 5: Final verification commit (if any fixes applied in Steps 1-4)**
@@ -2397,7 +2397,7 @@ Generated cumulatively: every row lists the milestone or block that introduced i
 | Capability | Since | Notes |
 |---|---|---|
 | Typed saved object CRUD (Create/Get/Update/Delete) | pre-P₀ | Pre-existing gibana code |
-| `.kibana` index auto-create with keyword mappings | pre-P₀ | See `Store.ensureIndex` |
+| `.gibana` index auto-create with keyword mappings | pre-P₀ | See `Store.ensureIndex` |
 | Namespaced doc IDs (`{space}:{type}:{id}` for non-default spaces) | pre-P₀ | See `Store.docID` |
 | NDJSON import/export | pre-P₀ | See `serialization.go` |
 | HTTP handlers for CRUD + import + export + find | pre-P₀ | See `handlers.go` |

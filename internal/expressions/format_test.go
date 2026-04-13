@@ -21,12 +21,12 @@ func roundtrip(t *testing.T, input string) *ExpressionAST {
 }
 
 func TestFormatNoArgs(t *testing.T) {
-	ast := roundtrip(t, "kibana_context")
+	ast := roundtrip(t, "gibana_context")
 	if len(ast.Chain) != 1 {
 		t.Fatalf("expected 1 function, got %d", len(ast.Chain))
 	}
-	if ast.Chain[0].Function != "kibana_context" {
-		t.Errorf("expected 'kibana_context', got %q", ast.Chain[0].Function)
+	if ast.Chain[0].Function != "gibana_context" {
+		t.Errorf("expected 'gibana_context', got %q", ast.Chain[0].Function)
 	}
 }
 
@@ -68,11 +68,11 @@ func TestFormatBooleanArg(t *testing.T) {
 }
 
 func TestFormatPipeline(t *testing.T) {
-	ast := roundtrip(t, `kibana_context | esaggs index="abc" | metric_vis`)
+	ast := roundtrip(t, `gibana_context | esaggs index="abc" | metric_vis`)
 	if len(ast.Chain) != 3 {
 		t.Fatalf("expected 3 functions, got %d", len(ast.Chain))
 	}
-	names := []string{"kibana_context", "esaggs", "metric_vis"}
+	names := []string{"gibana_context", "esaggs", "metric_vis"}
 	for i, name := range names {
 		if ast.Chain[i].Function != name {
 			t.Errorf("chain[%d]: expected %q, got %q", i, name, ast.Chain[i].Function)

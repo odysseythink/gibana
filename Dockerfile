@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 go build -o /gibana ./cmd/gibana
 FROM alpine:3.19
 RUN apk add --no-cache ca-certificates
 COPY --from=backend /gibana /usr/local/bin/gibana
-COPY config/kibana.yml /etc/gibana/kibana.yml
+COPY config/gibana.yml /etc/gibana/gibana.yml
 EXPOSE 5601
 ENTRYPOINT ["gibana"]
-CMD ["-c", "/etc/gibana/kibana.yml"]
+CMD ["-c", "/etc/gibana/gibana.yml"]

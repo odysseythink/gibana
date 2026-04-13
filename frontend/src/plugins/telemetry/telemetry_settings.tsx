@@ -14,7 +14,7 @@ import {
 import { useChrome } from '../../services/chrome';
 import { useToasts } from '../../services/notifications';
 
-const STORAGE_KEY = 'kibana_telemetry_optin';
+const STORAGE_KEY = 'gibana_telemetry_optin';
 
 function loadOptIn(): boolean {
   return localStorage.getItem(STORAGE_KEY) !== 'false';

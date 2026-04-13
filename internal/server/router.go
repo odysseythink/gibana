@@ -162,7 +162,11 @@ func NewRouter(cfg *config.Config, devMode bool) (chi.Router, *pluginpkg.Registr
 		r.Use(spaces.Middleware)
 
 		r.Get("/api/security/logout", secPlugin.AuthHandler().HandleLogout)
-		r.Mount("/", protectedRouter)
+		// Only attach the protected plugin router under /api/* and /internal/*;
+		// everything else (SPA routes, static assets) falls through to the outer
+		// router's static handler without going through auth.
+		r.Handle("/api/*", protectedRouter)
+		r.Handle("/internal/*", protectedRouter)
 	})
 
 	return r, registry

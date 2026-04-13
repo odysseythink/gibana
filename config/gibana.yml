@@ -6,7 +6,7 @@ server:
 elasticsearch:
   hosts:
     - "http://localhost:9200"
-  username: "kibana_system"
+  username: "gibana_system"
   password: ""
   requestTimeout: 30000
 
@@ -16,4 +16,4 @@ logging:
 security:
   sessionTimeout: 3600000
   cookieName: "sid"
-  encryptionKey: ""
+  encryptionKey: "454698d9fb014e0b9da0709944ab3592"

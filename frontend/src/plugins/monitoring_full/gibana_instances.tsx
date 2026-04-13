@@ -1,4 +1,4 @@
-// frontend/src/plugins/monitoring_full/kibana_instances.tsx
+// frontend/src/plugins/monitoring_full/gibana_instances.tsx
 import React, { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -9,23 +9,23 @@ import {
   EuiSpacer,
   EuiTitle,
 } from '@elastic/eui';
-import { listKibanaInstances } from './service';
+import { listGibanaInstances } from './service';
 import { useChrome } from '../../services/chrome';
 
-export default function KibanaInstancesPage() {
+export default function GibanaInstancesPage() {
   const { setBreadcrumbs } = useChrome();
   useEffect(() => {
     setBreadcrumbs([
       { text: 'Monitoring', href: '/app/monitoring' },
-      { text: 'Kibana Instances' },
+      { text: 'Gibana Instances' },
     ]);
   }, [setBreadcrumbs]);
 
   const { data, isLoading } = useQuery({
-    queryKey: ['monitoring-kibana'],
-    queryFn: () => listKibanaInstances('_local'),
+    queryKey: ['monitoring-gibana'],
+    queryFn: () => listGibanaInstances('_local'),
   });
-  const instances = data?.kibana ?? [];
+  const instances = data?.gibana ?? [];
 
   const columns = [
     { field: 'name', name: 'Instance Name' },
@@ -41,7 +41,7 @@ export default function KibanaInstancesPage() {
 
   return (
     <EuiPageTemplate.Section>
-      <EuiTitle><h1>Kibana Instances</h1></EuiTitle>
+      <EuiTitle><h1>Gibana Instances</h1></EuiTitle>
       <EuiSpacer />
       {isLoading ? (
         <EuiLoadingSpinner size="xl" />

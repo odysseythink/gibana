@@ -9,8 +9,8 @@ export async function listESNodes(clusterId: string): Promise<{ nodes: any[] }> 
   return http.fetch(`/api/monitoring/v1/clusters/${clusterId}/elasticsearch/nodes`);
 }
 
-export async function listKibanaInstances(clusterId: string): Promise<{ kibana: any[] }> {
-  return http.fetch(`/api/monitoring/v1/clusters/${clusterId}/kibana/instances`);
+export async function listGibanaInstances(clusterId: string): Promise<{ gibana: any[] }> {
+  return http.fetch(`/api/monitoring/v1/clusters/${clusterId}/gibana/instances`);
 }
 
 export async function listLogstashNodes(clusterId: string): Promise<{ logstash: any[] }> {

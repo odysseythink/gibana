@@ -20,7 +20,7 @@ import (
 var frontendDist embed.FS
 
 func main() {
-	configPath := flag.String("c", "config/kibana.yml", "Path to kibana.yml config file")
+	configPath := flag.String("c", "config/gibana.yml", "Path to gibana.yml config file")
 	devMode := flag.Bool("dev", false, "Enable development mode (CORS, no embedded frontend)")
 	flag.Parse()
 
@@ -31,7 +31,7 @@ func main() {
 	}
 
 	if cfg.Security.EncryptionKey == "" {
-		slog.Error("security.encryptionKey must be set in kibana.yml or KIBANA_SECURITY_ENCRYPTIONKEY env var")
+		slog.Error("security.encryptionKey must be set in gibana.yml or GIBANA_SECURITY_ENCRYPTIONKEY env var")
 		os.Exit(1)
 	}
 
